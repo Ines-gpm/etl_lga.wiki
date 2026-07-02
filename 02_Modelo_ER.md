@@ -138,7 +138,7 @@ El modelo se basa en relaciones uno a muchos.
 * **HIJO --> DIAGNOSTICO :**  Un nacido puede tener distintos diagnósticos a lo largo del tiempo.  
 
 ## Decisiones de diseño  
-* Las principales decisiones del diseño fueron:
+Las principales decisiones del diseño fueron:
 * Utilizar el embarazo como entidad central del modelo.
 * Separar información permanente de la madre, de la información específica y/o dependiente del embarazo.
 * Modelar las visitas obstétricas como entidad independiente del resto de visitas por otras causas.
