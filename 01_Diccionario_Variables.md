@@ -1,8 +1,35 @@
-## Convenciones  
-### Nombre de la variable y tipo de dato 
-  
-### Estándares de forma  
-  
-### Estructura de organización del proyecto
+## Objetivo    
 
-### Variables derivadas
+## Convenciones de nomenclatura  
+  
+### Variables  
+  
+### Identidicadores (id)  
+  
+### Fechas  
+  
+### Variables categóricas  
+  
+### Missing values  
+  
+## Tipos de datos  
+  
+## Variables derivadas  
+  
+## Diccionario por entidad  
+  
+### MADRE  
+  
+### EMBARAZO  
+  
+### HIJO  
+  
+### SITUACION_ADMIN_MADRE  
+  
+### SITUACION_ADMIN_HIJO  
+  
+### VISITA_EMBARAZO  
+  
+### DIAGNOSTICO  
+  
+### USO SERVICIO
