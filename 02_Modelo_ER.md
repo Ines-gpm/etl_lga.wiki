@@ -113,6 +113,7 @@ Esta entidad agrupa visitas clínicas no relacionadas específicamente con el se
 #### Atributos  
 * id_uso_servicio (clave primaria)
 * id_madre (clave foránea de MADRE)
+* id_hijo (clave foránea de HIJO)
 * visita_nm
 * fecha_visita  
   
