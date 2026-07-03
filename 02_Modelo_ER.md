@@ -90,7 +90,7 @@ Representa la información correspondiente al nacido.
   
 Estos atributos pertenecen exclusivamente al recién nacido y no al embarazo ni a la madre. Mantenerlos separados facilita posteriores análisis neonatales.    
   
-## SITUACION_ADMIN_MADRE  
+### SITUACION_ADMIN_MADRE  
 Recoge la información administrativa de la madre, procedente de BDU. La información administrativa cambia a lo largo del tiempo, por ello no se almacena directamente en MADRE.  
 #### Atributos
 * id_admin_madre (clave primaria)  
