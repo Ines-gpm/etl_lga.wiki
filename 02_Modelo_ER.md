@@ -91,8 +91,7 @@ Representa la información correspondiente al nacido.
 * edad_gestacional_nacimiento
 * malformacion_cd
 * muerte_neonatal
-* fecha_nacimiento
-* fecha_fallecimiento  
+* fecha_nacimiento  
   
 Estos atributos pertenecen exclusivamente al recién nacido y no al embarazo ni a la madre. Mantenerlos separados facilita posteriores análisis neonatales.    
   
@@ -104,10 +103,10 @@ Recoge la información administrativa de la madre, procedente de BDU. La informa
 * año
 * tsi
 * zbs
+* indice_privacion
 * altabdu_dt
 * bajabdu_dt
 * motivo_baja
-* indice_privacion
   
 Una misma mujer puede presentar varios registros administrativos correspondientes a distintos años.  
   
@@ -171,5 +170,4 @@ Las principales decisiones del diseño fueron:
   
 ## Visualización del diagrama E/R  
 
-<img width="1050" height="650" alt="R_E_diagram drawio" src="https://github.com/user-attachments/assets/97765ff0-5299-4353-9319-93d758886965" />
-
+<img width="1050" height="650" alt="R_E_diagram drawio" src="https://github.com/user-attachments/assets/ae45d2b2-6920-4924-9082-73d3c602d17f" />
