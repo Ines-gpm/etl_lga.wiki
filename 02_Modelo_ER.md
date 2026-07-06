@@ -130,7 +130,7 @@ Esta entidad almacena un resumen del uso de los servicios sanitarios durante un 
   
 #### Atributos  
 * id_uso_servicio (clave primaria)
-* id_embarazo (clave foránea de EMBARAZO)
+* id_madre (clave foránea de MADRE)
 * n_visitas_atencion_primaria
 * n_visitas_hospitalarias  
   
@@ -156,7 +156,7 @@ El modelo se ha diseñado utilizando relaciones principalmente de uno a muchos (
 * **EMBARAZO --> HIJO (1:N):** Un embarazo puede dar lugar a uno o a varios recién nacidos. Esto permite representar tanto embarazos únicos como múltiples (gemelares, trillizos, etc).  
 * **MADRE --> SITUACION_ADMIN_MADRE (1:N):** Cada mujer puede presentar distintos registros administrativos correspondientes a diferentes años.  
 * **HIJO --> SITUACION_ADMIN_HIJO (1:N):** Del mismo modo, cada recién nacido puede disponer de varios registros administrativos.  
-* **EMBARAZO --> USO_SERVICIO (1:1):**  Cada embarazo dispone de un resumen del uso de servicios sanitarios no obstétricos ocurrido durante su periodo de seguimiento.  
+* **MADRE--> USO_SERVICIO (1:1):**  Cada madre dispone de un resumen del uso de servicios sanitarios no obstétricos ocurrido durante su seguimiento.  
 * **MADRE/HIJO --> DIAGNOSTICO :** Una mujer y un recién nacido pueden presentar distintos diagnósticos a lo largo del tiempo.  
  
 
@@ -171,5 +171,5 @@ Las principales decisiones del diseño fueron:
   
 ## Visualización del diagrama E/R  
 
-<img width="1050" height="800" alt="R_E_diagram drawio" src="https://github.com/user-attachments/assets/059a64a5-da7b-455a-a04a-0771e7dd3324" />
+<img width="1050" height="650" alt="R_E_diagram drawio" src="https://github.com/user-attachments/assets/97765ff0-5299-4353-9319-93d758886965" />
 
