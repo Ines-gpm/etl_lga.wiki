@@ -4,7 +4,7 @@ Este proyecto tiene como objetivo diseñar e implementar un proceso ETL (Extract
 El resultado del proceso será una base de datos que sirva como soporte para la realización de un análisis descriptivo y modelos de regresión logística.  
     
 ## Objetivo del estudio  
-El estudio presenta dos objetivos principales; por un lado, evaluar si el mayor riesgo de macrosomía (recién nacidos con un peso superior a 4000g) observado en los hijos de mujeres extranjeras comparado con nativas españolas se asocia con un peor seguimiento prenatal (considerando semanas de gestación de la primera visita y el número de consultas de seguimiento).  
+El estudio presenta dos objetivos principales; por un lado, evaluar si el mayor riesgo de macrosomía (recién nacidos con un peso superior a 4000g) observado en los hijos de mujeres extranjeras en comparación con los de mujeres españolas se asocia con un peor seguimiento prenatal (considerando semanas de gestación de la primera visita y el número de consultas de seguimiento).  
   
 Por otro lado, se analizará si la asociación entre un peor seguimiento durante el embarazo y el riesgo de macrosomía podría explicarse por factores médicos asociados como el incremento excesivo de peso durante el embarazo, diabetes e hipertensión gestacional.   
   
@@ -12,11 +12,13 @@ Por otro lado, se analizará si la asociación entre un peor seguimiento durante
 ## Diseño del estudio  
 Es un estudio observacional retrospectivo, donde se incluyen todas las mujeres embarazadas entre el 1 de enero de 2018 y el 31 de diciembre de 2023, y el seguimiento se les realizó hasta el parto.  
   
+La cohorte de estudio incluye exclusivamente embarazos que finalizaron con un nacimiento registrado en NEOSOFT, ya que este sistema constituye la población de referencia del estudio.  
+  
 ## Fuentes de información  
 La información empleada procede de diferentes sistemas de información, cada uno centrado en un ámbito concreto.  
   
 ### Información materna  
-**Cartilla de embarazo:** Contiene la información clínica registrada durante el seguimiento del embarazo.  
+**Cartilla de embarazo:** Contiene la información clínica registrada durante el seguimiento del embarazo donde cada registro corresponde a una visita realizada durante el seguimiento del embarazo.  
 Variables principales:  
 * Fecha de las visitas
 * Fecha de última regla (FUR)
@@ -29,7 +31,7 @@ Variables principales:
 
 Archivo: _**madre_cartilla.csv**_  
   
-**Base de Datos de Usuarios (BDU):** Contiene información demográfica y administrativa de la madre.  
+**Base de Datos de Usuarios (BDU):** Contiene información demográfica y administrativa longitudinal de la madre.  
 Variables principales:  
 * País de nacimiento
 * Nacionalidad
@@ -53,11 +55,11 @@ Archivo: _**madre_dgp.csv**_
 **Historia clínica:** Contiene los diagnósticos procedentes de distintas fuentes clínicas:  
 * OMI: Diagnósticos registrados relacionados con diabetes mellitus, hipertensión, diabetes gestacional, hipertensión gestacional, preeclampsia y eclampsia. Archivo: _**madre_diag_omi.csv**_  
 * CMBD: Diagnósticos codificados relacionados con el embarazo y otras patologías. Archivo: _**madre_diag_cmbd.csv**_  
-*  Diagnósticos de embarazo: Registra eventos relacionados con la confirmación del embarazo. Archivo: _**madre_diag_embarazo.csv**_  
+*  Confirmación de embarazo: Registra eventos relacionados con la confirmación del embarazo. Archivo: _**madre_diag_embarazo.csv**_  
 * Test de embarazo: Resultados positivos de pruebas de embarazo. Archivo: _**madre_test_positivo.csv**_  
   
 ### Información del recién nacido  
-**NEOSOFT:** Contiene la información neonatal obtenida después del parto.  
+**NEOSOFT:** Contiene la información neonatal obtenida después del parto donde cada registro corresponde a un recién nacido.  
 Variables principales:  
 * Edad gestacional
 * Peso al nacimiento
