@@ -1,5 +1,5 @@
 ## Objetivo del modelo
-El modelo entidad-relación se ha diseñado con el objetivo de integrar diferentes fuentes de información clínica y sociodemográfica relacionada con mujeres embarazadas y sus recién nacidos mediante un proceso ETL.  
+El modelo entidad-relación se ha diseñado con el objetivo de integrar diferentes fuentes de información clínica, administrativa y sociodemográfica relacionada con mujeres embarazadas y sus recién nacidos mediante un proceso ETL.  
   
 El propósito del modelo es construir una estructura de datos consistente que facilite:
 * La integración de los distintos archivos csv,  
@@ -51,7 +51,7 @@ Es la entidad central del modelo, ya que representa el episodio clínico sobre e
 * id_embarazo (clave primaria)
 * id_madre (clave foránea de MADRE)
 * fur (fecha última menstruación)
-* fecha_parto (es la fecha de nacimiento del niño)
+* fecha_parto (aproximada a partir del mes y año de nacimiento disponibles en las fuentes)
 * tipo_parto
 * embarazos_anteriores
 * nacimientos_anteriores
@@ -70,6 +70,9 @@ Estas variables describen el estado de la mujer durante un embarazo concreto. Au
   
 ### VISITA_EMBARAZO  
 Representa las visitas de seguimiento registradas en la cartilla de embarazo, donde cada visita pertenece únicamente a un embarazo.  
+  
+La relación entre visitas y embarazo se establece utilizando la FUR (Fecha de Última Regla). En aquellas historias clínicas donde la FUR únicamente aparece registrada en la primera visita, este valor se propaga al resto de visitas del mismo embarazo para evitar fragmentar un único embarazo en múltiples registros.  
+
 #### Atributos  
 * id_visita_embarazo (clave primaria)
 * id_embarazo (clave foránea de EMBARAZO)
@@ -81,7 +84,7 @@ Representa las visitas de seguimiento registradas en la cartilla de embarazo, do
 No se relacionan directamente con la madre, ya que una misma mujer puede presentar múltiples embarazos y cada uno posee un seguimiento independiente.  
   
 ### HIJO  
-Representa la información correspondiente al nacido.  
+Cada registro representa un recién nacido. El modelo permite que un mismo embarazo pueda asociarse con varios hijos, permitiendo representar embarazos múltiples (gemelares, trillizos).  
 #### Atributos
 * id_hijo (clave primaria)
 * id_embarazo (clave foránea de EMBARAZO)
@@ -97,6 +100,7 @@ Estos atributos pertenecen exclusivamente al recién nacido y no al embarazo ni 
   
 ### SITUACION_ADMIN_MADRE  
 Recoge la información administrativa de la madre, procedente de BDU. La información administrativa cambia a lo largo del tiempo, por ello no se almacena directamente en MADRE.  
+Para el análisis únicamente se conserva el registro correspondiente al año en el que se inicia cada embarazo (año de la FUR). En los embarazos iniciados en 2017 se utiliza el registro administrativo de 2018 debido a que la información administrativa únicamente está disponible entre 2018 y 2023.  
 #### Atributos
 * id_admin_madre (clave primaria)  
 * id_madre (clave foránea de MADRE)
@@ -155,7 +159,7 @@ El modelo se ha diseñado utilizando relaciones principalmente de uno a muchos (
 * **EMBARAZO --> HIJO (1:N):** Un embarazo puede dar lugar a uno o a varios recién nacidos. Esto permite representar tanto embarazos únicos como múltiples (gemelares, trillizos, etc).  
 * **MADRE --> SITUACION_ADMIN_MADRE (1:N):** Cada mujer puede presentar distintos registros administrativos correspondientes a diferentes años.  
 * **HIJO --> SITUACION_ADMIN_HIJO (1:N):** Del mismo modo, cada recién nacido puede disponer de varios registros administrativos.  
-* **MADRE--> USO_SERVICIO (1:1):**  Cada madre dispone de un resumen del uso de servicios sanitarios no obstétricos ocurrido durante su seguimiento.  
+* **MADRE--> USO_SERVICIO (1:1):**  Cada madre dispone de un resumen del uso de servicios sanitarios no obstétricos ocurrido durante su seguimiento. Aunque una madre puede disponer de varios registros administrativos, cada embarazo únicamente se asocia al registro correspondiente al año de inicio de dicho embarazo.  
 * **MADRE/HIJO --> DIAGNOSTICO :** Una mujer y un recién nacido pueden presentar distintos diagnósticos a lo largo del tiempo.  
  
 
@@ -170,4 +174,4 @@ Las principales decisiones del diseño fueron:
   
 ## Visualización del diagrama E/R  
 
-<img width="1050" height="650" alt="R_E_diagram drawio" src="https://github.com/user-attachments/assets/ae45d2b2-6920-4924-9082-73d3c602d17f" />
+<img width="150" height="650" alt="R_E_diagram drawio" src="https://github.com/user-attachments/assets/8e3192ac-d614-46b5-8c1e-cf37b7475023" />
