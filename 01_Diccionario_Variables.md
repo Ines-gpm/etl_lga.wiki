@@ -8,7 +8,7 @@ Asimismo, se documentan las convenciones de nomenclatura utilizadas a lo largo d
 ### Variables  
 Con el fin de mantener una nomenclatura homogénea en todas las entidades del modelo, todas las variables siguen las siguientes convenciones:  
 * Se emplea **snake_case** (palabras en minúscula y conectadas con guiones bajos)  
-* No se emplean espacios  
+* No se emplean espacios ni carácteres especiales  
 * No se utilizan tildes  
 * Los nombres son descriptivos  
   
@@ -20,8 +20,7 @@ Ejemplos:
 ### Identificadores (id)  
 Las entidades MADRE e HIJO utilizan los identificadores proporcionados en las bases de datos originales (`patient_id` renombrados a `id_madre` e `id_hijo`). Sin embargo, el resto de las entidades requieren la creación de identificadores artificiales para garantizar la integridad del modelo relacional y facilitar las operaciones.  
   
-* **EMBARAZO --> id_embarazo:** Identificador artificial generado durante el proceso ETL. Su creación es necesaria porque las fuentes originales únicamente identifican a la madre, pero una misma mujer puede presentar más de un embarazo dentro del periodo de estudio. Este identificador permitirá asociar correctamente todas las entidades dependientes de un embarazo concreto (visitas, recién nacidos y uso de servicios).  
-* **VISITA_EMBARAZO --> `id_visita_embarazo`:** Identificador secuencial generado para distinguir cada visita obstétrica registrada en la cartilla de embarazo.  
+* **EMBARAZO --> id_embarazo:** Identificador artificial generado durante el proceso ETL. Su creación es necesaria porque las fuentes originales únicamente identifican a la madre, pero una misma mujer puede presentar más de un embarazo dentro del periodo de estudio. Este identificador permitirá asociar correctamente todas las entidades dependientes de un embarazo concreto (recién nacidos y uso de servicios).    
 * **USO_SERVICIO --> `id_uso_servicio`:** Identificador artificial asignado a cada resumen de utilización de servicios sanitarios. Cada registro representa el número de visitas hospitalarias y de atención primaria correspondientes.  
 * **SITUACION_ADMIN_MADRE --> `id_admin_madre`:** Identificador generado automáticamente para cada registro administrativo anual de una madre. Una misma mujer puede disponer de varios registros administrativos correspondientes a distintos años, por lo que resulta conveniente disponer de una clave primaria independiente.
 * **SITUACION_ADMIN_HIJO --> `id_admin_hijo`:** Identificador equivalente al utilizado para la madre, aplicado a los registros administrativos del recién nacido.  
@@ -29,7 +28,7 @@ Las entidades MADRE e HIJO utilizan los identificadores proporcionados en las ba
   
 ### Fechas  
 Todas las fechas se almacenan utilizando este formato básico de la norma ISO 8601 sin separadores: `AAAAMMDD`.  
-Durante el proceso de ETL las fechas se manipulan como objetos `Date` de R cuando resulta necesario realizar operaciones temporales. Sin embargo, antes de generar las tablas finales todas las fechas se transforman al formato `AAAAMMDD` para mantener un estándar consistente en todo el proyecto.  
+Durante el proceso de ETL las fechas se manipulan como objetos `Date` de R cuando resulta necesario realizar operaciones temporales. Sin embargo, antes de generar las tablas finales, todas las fechas se transforman al formato `AAAAMMDD` para mantener un estándar consistente en todo el proyecto.  
   
 Cuando únicamente se conoce el año y el mes, se asignará automáticamente el primer día del mes (`01`) con el único objetivo de mantener un formato de fecha homogéneo durante el proceso ETL.  
   
@@ -43,6 +42,7 @@ Los valores ausentes se representan mediante `NA`. Durante el proceso ETL no se 
 * La propagación de FUR dentro de un mismo embarazo mediante `fill()`  
 * La asignación del primer día del mes cuando únicamente se dispone del año y del mes  
 * Priorizar la información entre varias fuentes cuando existe la misma variable  
+* En _uso_servicio_ marcar como `0` en vez de `NA` el número de visitas de seguimiento, atención primaria u hospitalarias, puesto que este valor no indica que el valor sea desconocido, sino que no se han registrado visitas. 
   
 ## Tipos de datos  
 Las variables utilizarán los siguientes tipos de datos:
@@ -61,7 +61,6 @@ Determinadas variables no existen explícitamente en las fuentes originales y se
 | Variable | Origen | Descripción |
 |-----------|---------|-------------|
 | id_embarazo | ETL | Identificador único del embarazo |
-| id_visita_embarazo | ETL | Identificador único de cada visita obstétrica |
 | id_admin_madre | ETL | Identificador único del registro administrativo materno |
 | id_admin_hijo | ETL | Identificador único del registro administrativo neonatal |
 | id_diagnostico | ETL | Identificador único del diagnóstico |
@@ -87,7 +86,7 @@ Determinadas variables no existen explícitamente en las fuentes originales y se
 | año_nacimiento | Integer | Año de nacimiento | madre_demograficos |
 | pais_nacimiento | Character | País de nacimiento | madre_demograficos |
 | nacionalidad | Character | Nacionalidad | madre_demograficos |
-| talla | Numeric | Talla de la madre (cm). Se prioriza el valor procedente de DGP y, si no existe, el registrado en la cartilla. Valores inferiores a 100 cm se consideran erróneos y se reemplazan por NA. | madre_dgp/madre_cartilla |  
+| talla | Numeric | Talla de la madre (cm). Se prioriza el valor procedente de DGP y, si no existe, el registrado en la cartilla. Valores inferiores a 100 cm y superiores a 210 cm se consideran erróneos y se reemplazan por NA. | madre_dgp/madre_cartilla |  
   
 ### EMBARAZO  
   
@@ -108,7 +107,6 @@ Determinadas variables no existen explícitamente en las fuentes originales y se
 | embarazos_anteriores | Integer | Número de embarazos previos | madre_cartilla |
 | abortos_anteriores | Integer | Número de abortos previos | madre_cartilla |
 | nacimientos_anteriores | Integer | Número de partos previos | madre_cartilla |
-| n_visitas_embarazo | Integer | Número total de visitas obstétricas | Derivada |
 | tipo_parto | Character | Tipo de parto | hijo_neosoft |
 
 ### HIJO  
@@ -132,7 +130,7 @@ Determinadas variables no existen explícitamente en las fuentes originales y se
 |----------|------|-------------|--------|
 | id_admin_madre | Integer | Identificador del registro administrativo | ETL |
 | id_madre | Character | Identificador de la madre | madre_demograficos |
-| anÑO | Integer | Año del registro administrativo | Derivado del nombre de las columnas |
+| aniO | Integer | Año del registro administrativo | Derivado del nombre de las columnas |
 | tsi | Character | Tramo de copago farmacéutico | madre_demograficos |
 | zbs | Character | Zona básica de salud | madre_demograficos |
 | indice_privacion | Numeric | Índice de privación | madre_demograficos |
@@ -140,7 +138,7 @@ Determinadas variables no existen explícitamente en las fuentes originales y se
 | bajabdu_dt | Date | Fecha de baja en BDU | madre_demograficos |
 | motivo_baja | Character | Motivo de baja en BDU | madre_demograficos |   
   
-La información administrativa únicamente está disponible entre 2018 y 2023. Los embarazos cuya FUR corresponde a finales de 2017 se vinculan al registro administrativo de 2018. Los embarazos sin FUR registrada no pueden asociarse automáticamente a un registro administrativo.  
+La información administrativa únicamente está disponible entre 2018 y 2023. Los embarazos cuya FUR corresponde a finales de 2017 se vinculan al registro administrativo de 2018. Los embarazos sin FUR registrada se asociarán a un registro administrativo mediante una aproximación de fecha de inicio del embarazo (fecha de parto menos 9 meses).  
   
 ### SITUACION_ADMIN_HIJO  
   
@@ -154,11 +152,7 @@ La información administrativa únicamente está disponible entre 2018 y 2023. L
 | indice_privacion | Numeric | Índice de privación | hijo_demograficos |
 | altabdu_dt | Character | Fecha de alta administrativa (AAAAMMDD) | hijo_demograficos |
 | bajabdu_dt | Character | Fecha de baja administrativa (AAAAMMDD) | hijo_demograficos |
-| motivo_baja | Character | Motivo de baja administrativa | hijo_demograficos |  
-  
-### VISITA_EMBARAZO  
-  
-PENDIENTE  
+| motivo_baja | Character | Motivo de baja administrativa | hijo_demograficos |   
   
 ### DIAGNOSTICO  
   
@@ -171,4 +165,5 @@ PENDIENTE
 | id_uso_servicio | Integer | Identificador del registro | ETL |
 | id_embarazo | Integer | Embarazo asociado | ETL |
 | n_visitas_atencion_primaria | Integer | Número de visitas a Atención Primaria | Derivada |
-| n_visitas_hospitalarias | Integer | Número de episodios hospitalarios | Derivada |  
+| n_visitas_hospitalarias | Integer | Número de episodios hospitalarios | Derivada |
+| n_visitas_embarazo | Integer | Número de visitas de seguimiento | Derivada |  
