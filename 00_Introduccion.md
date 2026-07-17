@@ -12,7 +12,7 @@ Por otro lado, se analizará si la asociación entre un peor seguimiento durante
 ## Diseño del estudio  
 Es un estudio observacional retrospectivo, donde se incluyen todas las mujeres embarazadas entre el 1 de enero de 2018 y el 31 de diciembre de 2023, y el seguimiento se les realizó hasta el parto.  
   
-La cohorte de estudio incluye exclusivamente embarazos que finalizaron con un nacimiento registrado en NEOSOFT, ya que este sistema constituye la población de referencia del estudio.  
+La cohorte de estudio incluye exclusivamente embarazos que finalizaron con un nacimiento registrado en NEOSOFT y con un seguimiento registrado en la cartilla de embarazo, ya que este sistema constituye la población de referencia del estudio.  
   
 ## Fuentes de información  
 La información empleada procede de diferentes sistemas de información, cada uno centrado en un ámbito concreto.  
