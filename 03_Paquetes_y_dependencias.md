@@ -50,7 +50,7 @@ Estas librerías se emplearán para verificar la calidad de las tablas transform
 | **naniar** | Detección y resumen de valores perdidos |
 | **lubridate** | Conversión y validación de variables temporales |  
   
-**Funcionalidades principales: **  
+**Funcionalidades principales:**  
 * Comprobación de dimensiones y estructura de las tablas  
 * Verificación de tipos de variables  
 * Identificación de valores perdidos (NA)  
