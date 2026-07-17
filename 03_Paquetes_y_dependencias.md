@@ -11,9 +11,9 @@ La separación por funcionalidades facilita el mantenimiento del código y permi
   
 ## Gestión de dependencias  
   
-Todas las dependendias se cargarán desde el script `00_config.R`, evitando repetir llamadas a `library()` en el resto de scripts.  
+Todas las dependencias se cargarán desde el script `00_config.R`, que se ejecuta al inicio del flujo de trabajo. De esta manera, se evita repetir llamadas a `library()` en el resto de scripts.  
   
-Cada script del directorio `R\` contiene únicamente el código necesario para construir la entidad correspondiente del modelo E/R.  
+Para cada paquete se comprueba si está instalado y en caso contrario, se instala automáticamente y posteriormente se carga en la sesión de trabajo.  
   
 ## Paquetes empleados  
   
@@ -38,16 +38,37 @@ Estas librerías se emplearán para la lectura de datos, limpieza, transformaci�
 - Construcción de identificadores
 - Joins entre entidades
 - Exportación de las tablas finales del modelo E/R  
- 
-### 2. Análisis descriptivo  
+  
+### 2. Análisis de calidad (QA)  
+  
+Estas librerías se emplearán para verificar la calidad de las tablas transformadas antes de realizar cualquier análisis.  
+  
+| Paquete | Función principal |
+|----------|-------------------|
+| **tidyverse** | Manipulación de datos y generación de gráficos exploratorios |
+| **skimr** | Resumen automático de variables y estadísticos descriptivos |
+| **naniar** | Detección y resumen de valores perdidos |
+| **lubridate** | Conversión y validación de variables temporales |  
+  
+**Funcionalidades principales: **  
+* Comprobación de dimensiones y estructura de las tablas  
+* Verificación de tipos de variables  
+* Identificación de valores perdidos (NA)  
+* Detección de registros duplicados  
+* Validación de claves primarias  
+* Comprobación de integridad referencial entre entidades  
+* Identificar valores fuera de un rango  
+* Representación gráfica de distribuciones y detección visual de anomalías
+  
+### 3. Análisis descriptivo  
+  
+PENDIENTE   
+  
+### 4. Visualización de datos   
   
 PENDIENTE  
   
-### 3. Visualización de datos   
-  
-PENDIENTE  
-  
-### 4. Modelos de regresión  
+### 5. Modelos de regresión  
   
 PENDIENTE  
   
