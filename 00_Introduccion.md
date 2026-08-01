@@ -1,18 +1,29 @@
-## Objetivo del proyecto  
+## Objetivo técnico  
 Este proyecto tiene como objetivo diseñar e implementar un proceso ETL (Extract, Transform, Load) que permita integrar distintas fuentes de información clínica y administrativa relacionadas con mujeres embarazadas y sus recién nacidos.  
   
 El resultado del proceso será una base de datos que sirva como soporte para la realización de un análisis descriptivo y modelos de regresión logística.  
-    
-## Objetivo del estudio  
+   
+---  
+  
+## Objetivo científico  
 El estudio presenta dos objetivos principales; por un lado, evaluar si el mayor riesgo de macrosomía (recién nacidos con un peso superior a 4000g) observado en los hijos de mujeres extranjeras en comparación con los de mujeres españolas se asocia con un peor seguimiento prenatal (considerando semanas de gestación de la primera visita y el número de consultas de seguimiento).  
   
 Por otro lado, se analizará si la asociación entre un peor seguimiento durante el embarazo y el riesgo de macrosomía podría explicarse por factores médicos asociados como el incremento excesivo de peso durante el embarazo, diabetes e hipertensión gestacional.   
   
-
+---  
+  
 ## Diseño del estudio  
 Es un estudio observacional retrospectivo, donde se incluyen todas las mujeres embarazadas entre el 1 de enero de 2018 y el 31 de diciembre de 2023, y el seguimiento se les realizó hasta el parto.  
   
 La cohorte de estudio incluye exclusivamente embarazos que finalizaron con un nacimiento registrado en NEOSOFT y con un seguimiento registrado en la cartilla de embarazo, ya que este sistema constituye la población de referencia del estudio.  
+  
+---  
+  
+## Flujo general del proyecto  
+  
+<img width="550" height="300" alt="Flujo_proyecto drawio" src="https://github.com/user-attachments/assets/2c36a4cb-7b2b-4af2-9eb5-bb6112dea7eb" />  
+  
+---  
   
 ## Fuentes de información  
 La información empleada procede de diferentes sistemas de información, cada uno centrado en un ámbito concreto.  
@@ -83,12 +94,10 @@ Archivo: _**hijo_demograficos.csv**_
   
 **Historia clínica:** Incluye los diagnósticos registrados durante los primeros meses de vida del recién nacido. Archivo: _**hijo_diag_omi.csv**_  
   
-## Flujo general del proyecto  
-<img width="550" height="300" alt="Flujo_proyecto drawio" src="https://github.com/user-attachments/assets/2c36a4cb-7b2b-4af2-9eb5-bb6112dea7eb" />
-
-
+---  
+  
 ## Herramientas    
-| Herramienta | Uso                                |
+| Herramienta | Función dentro del proyecto        |
 | ----------- | ---------------------------------- |
 | Draw.io     | Diseño del modelo Entidad-Relación |
 | R           | Desarrollo del proceso ETL         |
@@ -97,7 +106,3 @@ Archivo: _**hijo_demograficos.csv**_
 | GitHub      | Repositorio del proyecto           |
 | GitHub Wiki | Documentación técnica              |
     
-
-## Enlaces y referencias
-  
-
