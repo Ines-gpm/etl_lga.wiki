@@ -3,6 +3,10 @@ El objetivo de este documento es describir las variables que componen cada una d
   
 Asimismo, se documentan las convenciones de nomenclatura utilizadas a lo largo del proyecto, la generación de identificadores artificiales y las variables generadas durante el proceso ETL.  
   
+Se documentan tanto las variables que forman parte del modelo entidad-relación como las variables derivadas incorporadas al dataset analítico empleado en los análisis estadísticos.  
+  
+---  
+  
 ## Convenciones de nomenclatura  
  
 ### Variables  
@@ -27,7 +31,7 @@ Las entidades MADRE e HIJO utilizan los identificadores proporcionados en las ba
 * **DIAGNOSTICO --> `id_diagnostico`:** Identificador artificial generado para cada diagnóstico clínico registrado. Cada fila representa un único diagnóstico correspondiente a un paciente (madre o recién nacido).  
   
 ### Fechas  
-Todas las fechas se almacenan utilizando este formato básico de la norma ISO 8601 sin separadores: `AAAAMMDD`.  
+Todas las fechas se almacenan utilizando este formato ISO 8601 sin separadores: `AAAAMMDD`.  
 Durante el proceso de ETL las fechas se manipulan como objetos `Date` de R cuando resulta necesario realizar operaciones temporales. Sin embargo, antes de generar las tablas finales, todas las fechas se transforman al formato `AAAAMMDD` para mantener un estándar consistente en todo el proyecto.  
   
 Cuando únicamente se conoce el año y el mes, se asignará automáticamente el primer día del mes (`01`) con el único objetivo de mantener un formato de fecha homogéneo durante el proceso ETL.  
@@ -35,6 +39,8 @@ Cuando únicamente se conoce el año y el mes, se asignará automáticamente el 
 Las variables temporales utilizarán el sufijo `_dt` o el prefijo `fecha_`. 
   
 ### Variables categóricas  
+Las variables categóricas se almacenan como factores (`factor`) durante el análisis cuando resulta conveniente.  
+Siempre que es posible, se utilizan categorías explícitas, evitando códigos numéricos difíciles de interpretar.  
   
 ### Missing values  
 Los valores ausentes se representan mediante `NA`. Durante el proceso ETL no se imputan valores faltantes, salvo en aquellos casos documentados específicamente, como:  
@@ -42,7 +48,8 @@ Los valores ausentes se representan mediante `NA`. Durante el proceso ETL no se 
 * La propagación de FUR dentro de un mismo embarazo mediante `fill()`  
 * La asignación del primer día del mes cuando únicamente se dispone del año y del mes  
 * Priorizar la información entre varias fuentes cuando existe la misma variable  
-* En _uso_servicio_ marcar como `0` en vez de `NA` el número de visitas de seguimiento, atención primaria u hospitalarias, puesto que este valor no indica que el valor sea desconocido, sino que no se han registrado visitas. 
+* En _uso_servicio_ marcar como `0` en vez de `NA` el número de visitas de seguimiento, atención primaria u hospitalarias, puesto que este valor no indica que el valor sea desconocido, sino que no se han registrado visitas.  
+* Eliminación de registros con valores ausentes antes del Propensity Score Matching.
   
 ## Tipos de datos  
 Las variables utilizarán los siguientes tipos de datos:
@@ -52,8 +59,9 @@ Las variables utilizarán los siguientes tipos de datos:
 | Integer | edad_materna |
 | Numeric | peso_nacimiento |
 | Character | nacionalidad |
-| Character (AAAAMMDD)| fecha_parto |
-| Logical | muerte_neonatal |  
+| Date | fecha_parto |
+| Factor| consumo_tabaco |
+| Logical | macrosomia |  
   
 ## Variables derivadas  
 Determinadas variables no existen explícitamente en las fuentes originales y se generan durante el proceso ETL.
@@ -74,7 +82,14 @@ Determinadas variables no existen explícitamente en las fuentes originales y se
 | n_visitas_embarazo | madre_cartilla | Número total de visitas obstétricas del embarazo |
 | n_visitas_atencion_primaria | madre_diag_omi | Número de episodios registrados en Atención Primaria durante el embarazo |
 | n_visitas_hospitalarias | madre_diag_cmbd | Número de episodios hospitalarios durante el embarazo |
-  
+| macrosomia | Derivada | Variable binaria que indica si el recién nacido presentó macrosomía (peso al nacimiento ≥ 4500 g) |
+| madre_extranjera | Derivada | Variable binaria que clasifica el origen materno como española o extranjera a partir del país de nacimiento |
+| indice_kessner | Derivada | Índice de adecuación del seguimiento prenatal calculado según los criterios de Kessner |
+| indice_apncu | Derivada | Índice APNCU (Adequacy of Prenatal Care Utilization) que clasifica la adecuación del seguimiento prenatal |
+| diabetes_gestacional | Diagnósticos | Variable binaria que indica la presencia de diabetes gestacional durante el embarazo |
+| hipertension_gestacional | Diagnósticos | Variable binaria que indica la presencia de hipertensión gestacional durante el embarazo |
+| preeclampsia | Diagnósticos | Variable binaria que indica la presencia de preeclampsia durante el embarazo |
+| eclampsia | Diagnósticos | Variable binaria que indica la presencia de eclampsia durante el embarazo |  
   
 ## Diccionario por entidad  
   
@@ -115,12 +130,11 @@ Determinadas variables no existen explícitamente en las fuentes originales y se
 |----------|------|-------------|--------|
 | id_hijo | Character | Identificador único del recién nacido | hijo_neosoft |
 | id_embarazo | Character | Embarazo al que pertenece | ETL |
-| fecha_nacimiento | Date | Fecha de nacimiento | hijo_demograficos |
+| fecha_nacimiento | Character| Fecha de nacimiento | hijo_demograficos |
 | peso_nacimiento | Numeric | Peso al nacimiento (g) | hijo_neosoft |
 | talla_nacimiento | Numeric | Talla al nacimiento (cm) | hijo_neosoft |
 | perimetro_craneal | Numeric | Perímetro craneal al nacimiento | hijo_neosoft |
 | edad_gestacional_nacimiento | Integer | Edad gestacional al nacimiento (semanas) | hijo_neosoft |
-| tipo_parto | Character | Tipo de parto | hijo_neosoft |
 | malformacion_cd | Character | Código de malformación | hijo_neosoft |
 | muerte_neonatal | Logical | Indica si ocurrió muerte neonatal | hijo_neosoft |  
   
@@ -130,12 +144,12 @@ Determinadas variables no existen explícitamente en las fuentes originales y se
 |----------|------|-------------|--------|
 | id_admin_madre | Integer | Identificador del registro administrativo | ETL |
 | id_madre | Character | Identificador de la madre | madre_demograficos |
-| aniO | Integer | Año del registro administrativo | Derivado del nombre de las columnas |
+| anio | Integer | Año del registro administrativo | Derivado del nombre de las columnas |
 | tsi | Character | Tramo de copago farmacéutico | madre_demograficos |
 | zbs | Character | Zona básica de salud | madre_demograficos |
 | indice_privacion | Numeric | Índice de privación | madre_demograficos |
-| altabdu_dt | Date | Fecha de alta en BDU | madre_demograficos |
-| bajabdu_dt | Date | Fecha de baja en BDU | madre_demograficos |
+| altabdu_dt | Character| Fecha de alta en BDU | madre_demograficos |
+| bajabdu_dt | Character| Fecha de baja en BDU | madre_demograficos |
 | motivo_baja | Character | Motivo de baja en BDU | madre_demograficos |   
   
 La información administrativa únicamente está disponible entre 2018 y 2023. Los embarazos cuya FUR corresponde a finales de 2017 se vinculan al registro administrativo de 2018. Los embarazos sin FUR registrada se asociarán a un registro administrativo mediante una aproximación de fecha de inicio del embarazo (fecha de parto menos 9 meses).  
@@ -156,7 +170,15 @@ La información administrativa únicamente está disponible entre 2018 y 2023. L
   
 ### DIAGNOSTICO  
   
-PENDIENTE  
+| Variable | Tipo | Descripción | Origen |
+|----------|------|-------------|--------|
+| id_diagnostico | Integer | Identificador del diagnóstico | ETL |
+| id_paciente | Character | El id de la madre o del recién nacido | ETL |
+| tipo_paciente | Character | Madre o Hijo | ETL |
+| origen | Character | OMI, CMBD | ETL |
+| diag_cd | Character | Código diagnóstico | madre/hijo_diag_omi y madre_diag_cmbd |
+| diag_st | Character | Descripción | madre/hijo_diag_omi y madre_diag_cmbd |
+| diag_dt | Date | Fecha del diagnóstico | madre/hijo_diag_omi y madre_diag_cmbd |  
   
 ### USO SERVICIO   
   
@@ -167,3 +189,12 @@ PENDIENTE
 | n_visitas_atencion_primaria | Integer | Número de visitas a Atención Primaria | Derivada |
 | n_visitas_hospitalarias | Integer | Número de episodios hospitalarios | Derivada |
 | n_visitas_embarazo | Integer | Número de visitas de seguimiento | Derivada |  
+  
+## Dataset analítico
+
+Tras completar el proceso ETL y las reglas de transformación, se genera un único dataset analítico (`dataset_analitico.csv`) que constituye la base para todos los análisis.
+
+Este dataset integra información procedente de las distintas entidades y contiene tanto variables originales como variables derivadas utilizadas en:  
+- Análisis descriptivo
+- Modelos de regresión logística
+- Análisis de sensibilidad mediante Propensity Score Matching  
