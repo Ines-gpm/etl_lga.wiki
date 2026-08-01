@@ -13,7 +13,7 @@ La separación por funcionalidades facilita el mantenimiento del código y permi
   
 ## Gestión de dependencias  
   
-Todas las dependencias se cargarán desde el script `00_config.R`, que se ejecuta al inicio del flujo de trabajo. De esta manera, se evita repetir llamadas a `library()` en el resto de scripts.  
+Todas las dependencias se cargan desde el script `00_config.R`, que se ejecuta al inicio del flujo de trabajo. De esta manera, se evita repetir llamadas a `library()` en el resto de scripts.  
   
 Para cada paquete se comprueba si está instalado y, en caso contrario, se instala automáticamente y posteriormente se carga en la sesión de trabajo.  
   
@@ -26,7 +26,7 @@ Por ejemplo, **tidyverse** constituye la base de la manipulación de datos a lo 
   
 ### 1. Construcción de entidades (ETL)  
   
-Estas librerías se emplearan para la lectura de datos, limpieza, transformación y generación de las entidades definidas en el modelo E/R.  
+Estas librerías se emplean para la lectura de datos, limpieza, transformación y generación de las entidades definidas en el modelo E/R.  
   
 | Paquete | Función principal |
 |----------|-------------------|
@@ -77,7 +77,7 @@ Estas librerías se emplean para obtener una descripción inicial de la cohorte 
 | **scales** | Formato de porcentajes, escalas y etiquetas |  
   
 **Funcionalidades principales:**  
-* Descripción de la cohorte
+* Descripción de la cohorte de estudio
 * Distribución de variables continuas
 * Distribución de variables categóricas
 * Comparación entre grupos
@@ -97,7 +97,7 @@ Estas librerías permiten realizar análisis de sensibilidad mediante técnicas 
 - Evaluación del equilibrio de covariables
 - Diagnóstico gráfico del balance  
   
-### 5. Diagnóstico de modelos  
+### 5. Diagnóstico y evaluación de modelos  
 Estas librerías se emplean para evaluar el ajuste y el rendimiento de los modelos de regresión.  
   
 | Paquete | Función principal |
