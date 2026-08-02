@@ -19,9 +19,11 @@ Esta wiki documenta el flujo completo de trabajo desarrollado para el estudio de
 - [[02_Modelo_ER|Modelo entidad-relación]]
 - [[03_Paquetes_y_dependencias|Paquetes y dependencias]]
 - [[04_Arquitectura_ETL|Arquitectura ETL]]
-- [[05_Decisiones_metodologicas|Decisiones metodológicas]]
-- [[06_Analisis_descriptivo|Análisis descriptivo]]
-- [[07_Modelos_regresion|Modelos de regresión]]  
+- [[05_Decisiones_metodológicas|Decisiones metodológicas]]
+- [[06_Control_de_calidad|Control de calidad (QA)]]
+- [[07_Dataset_analítico|Dataset analítico]]  
+- [[08_Analisis_descriptivo|Análisis descriptivo]]
+- [[09_Modelos_regresion|Modelos de regresión]] 
   
 ---
 
