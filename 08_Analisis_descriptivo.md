@@ -226,9 +226,3 @@ Los valores de **p < 0.05** aparecen resaltados automáticamente.
 ## Exportación de resultados
 
 Todas las tablas generadas se exportan automáticamente en formato HTML al directorio de resultados del proyecto.
-
-Esto permite:
-
-- mantener una copia reproducible de cada análisis
-- revisar los resultados sin ejecutar nuevamente el código
-- reutilizar directamente las tablas en informes y publicaciones
