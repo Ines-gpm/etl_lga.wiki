@@ -111,7 +111,7 @@ El dataset contiene un registro por recién nacido. En consecuencia, los embaraz
 
 Para evitar que estos embarazos tengan una influencia desproporcionada en los análisis, se calcula un peso analítico definido como:
 
-$$peso = \frac{1}{número_de_hijos_del_embarazo}$$
+$$peso = \frac{1}{número\ de\ hijos\ del\ embarazo}$$
 
 De esta forma, todos los embarazos contribuyen con el mismo peso total, independientemente del número de recién nacidos.
 
