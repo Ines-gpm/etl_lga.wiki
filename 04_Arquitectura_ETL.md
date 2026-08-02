@@ -6,7 +6,7 @@ Este apartado describe la arquitectura del proceso ETL desarrollado para integra
 ## Arquitectura general  
 Algunas entidades dependen de objetos auxiliares generados por scripts ejecutados previamente, especialmente de la tabla embarazos_aux, utilizada para reconstruir la relación entre la madre, el embarazo y los recién nacidos.  
   
-<img width="950" height="931" alt="Diagrama_aequitectura_ETL drawio" src="https://github.com/user-attachments/assets/916dc40c-611f-41fd-b939-c413641bde91" />  
+<img width="950" height="931" alt="Diagrama_aequitectura_ETL drawio" src="https://github.com/user-attachments/assets/e503afa8-8b70-4f71-a587-8318a5796bd3" />  
   
 Cada entidad se construye mediante un script específico. Algunas entidades dependen de objetos generados en etapas previas, especialmente de la tabla auxiliar embarazos_aux, utilizada para reconstruir la relación entre la madre, el embarazo y los recién nacidos.  
   
