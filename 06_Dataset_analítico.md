@@ -111,7 +111,7 @@ El dataset contiene un registro por recién nacido. En consecuencia, los embaraz
 
 Para evitar que estos embarazos tengan una influencia desproporcionada en los análisis, se calcula un peso analítico definido como:
 
-$$peso = \frac{1}{número de hijos del embarazo}$$
+$$peso = \frac{1}{número_de_hijos_del_embarazo}$$
 
 De esta forma, todos los embarazos contribuyen con el mismo peso total, independientemente del número de recién nacidos.
 
@@ -248,3 +248,49 @@ Finalmente se exporta el conjunto de datos `dataset_analitico.csv`.
 
 Este dataset constituye la base utilizada en todos los análisis descriptivos, inferenciales y modelos de regresión desarrollados posteriormente.  
   
+| Variable | Tipo | Descripción | Origen |
+|----------|------|-------------|--------|
+| id_embarazo | Integer | Identificador único del embarazo. | ETL |
+| id_madre | Character | Identificador único de la madre. | MADRE |
+| id_hijo | Character | Identificador único del recién nacido. | HIJO |
+| fur | Date | Fecha de última regla. | EMBARAZO |
+| fecha_parto | Date | Fecha del parto. | EMBARAZO |
+| primera_visita_fecha | Date | Fecha de la primera visita prenatal registrada. | EMBARAZO |
+| edad | Integer | Edad materna al inicio del embarazo. | EMBARAZO |
+| peso_inicial | Numeric | Primer peso registrado durante el embarazo (kg). | EMBARAZO |
+| peso_final | Numeric | Último peso registrado durante el embarazo (kg). | EMBARAZO |
+| ganancia_peso | Numeric | Diferencia entre el peso final y el inicial durante el embarazo (kg). | Derivada |
+| imc_inicial | Numeric | IMC registrado al inicio del embarazo. | EMBARAZO |
+| imc_final | Numeric | Último IMC registrado durante el embarazo. | EMBARAZO |
+| consumo_tabaco | Factor | Consumo de tabaco durante el embarazo (No/Yes). | EMBARAZO |
+| consumo_alcohol | Factor | Consumo de alcohol durante el embarazo (No/Yes). | EMBARAZO |
+| embarazos_anteriores | Integer | Número de embarazos previos. | EMBARAZO |
+| abortos_anteriores | Integer | Número de abortos previos. | EMBARAZO |
+| nacimientos_anteriores | Integer | Número de partos previos. | EMBARAZO |
+| tipo_parto | Factor | Tipo de parto registrado. | HIJO |
+| nacionalidad | Character | Nacionalidad de la madre. | MADRE |
+| talla | Numeric | Talla materna (cm). | MADRE |
+| peso_nacimiento | Numeric | Peso del recién nacido al nacimiento (g). | HIJO |
+| edad_gestacional_nacimiento | Integer | Edad gestacional al nacimiento (semanas). | HIJO |
+| talla_nacimiento | Numeric | Talla del recién nacido al nacimiento (cm). | HIJO |
+| perimetro_craneal | Numeric | Perímetro craneal al nacimiento (cm). | HIJO |
+| macrosomia | Factor | Indica si el recién nacido presentó macrosomía (≥4500 g). | Derivada |
+| n_visitas_embarazo | Integer | Número total de visitas de seguimiento prenatal. | USO_SERVICIO |
+| n_visitas_hospitalarias | Integer | Número de episodios hospitalarios durante el embarazo. | USO_SERVICIO |
+| n_visitas_atencion_primaria | Integer | Número de visitas a Atención Primaria durante el embarazo. | USO_SERVICIO |
+| tsi | Factor | Tramo de copago farmacéutico de la madre. | SITUACION_ADMIN_MADRE |
+| zbs | Factor | Zona Básica de Salud de la madre. | SITUACION_ADMIN_MADRE |
+| indice_privacion | Numeric | Índice de privación socioeconómica asociado a la ZBS. | SITUACION_ADMIN_MADRE |
+| semanas_primera_visita | Numeric | Semanas de gestación transcurridas hasta la primera visita prenatal. | Derivada |
+| primera_visita_precoz | Factor | Indica si la primera visita prenatal ocurrió antes o en la semana 12 de gestación. | Derivada |
+| trimestre_primera_visita | Character | Trimestre de gestación en el que se realizó la primera visita prenatal. | Derivada |
+| indice_kessner | Factor ordenado | Clasificación de la adecuación del seguimiento prenatal según el índice de Kessner. | Derivada |
+| indice_apncu | Factor ordenado | Clasificación de la adecuación del seguimiento prenatal según el índice APNCU (Kotelchuck). | Derivada |
+| diabetes_gestacional | Factor | Presencia de diabetes gestacional durante el embarazo (No/Yes). | DIAGNOSTICO |
+| hipertension_gestacional | Factor | Presencia de hipertensión gestacional durante el embarazo (No/Yes). | DIAGNOSTICO |
+| preeclampsia | Factor | Presencia de preeclampsia durante el embarazo (No/Yes). | DIAGNOSTICO |
+| eclampsia | Factor | Presencia de eclampsia durante el embarazo (No/Yes). | DIAGNOSTICO |
+| ganancia_excesiva_peso | Factor | Indica si la ganancia de peso durante el embarazo fue superior a la recomendada según el IMC inicial. | Derivada |
+| madre_extranjera | Factor | Clasificación del origen materno (Spain/Foreign). | Derivada |
+| maternal_origin | Factor | Origen materno utilizado en el análisis (Spain/Foreign). | Derivada |
+| global_region | Factor | Clasificación del país de origen materno como Global North o Global South. | Derivada |
