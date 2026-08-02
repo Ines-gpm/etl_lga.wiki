@@ -14,16 +14,16 @@ Esta wiki documenta el flujo completo de trabajo desarrollado para el estudio de
 
 ## Contenido
 
-- [[00_Introduccion|Introducción]]
-- [[01_Diccionario_Variables|Diccionario de variables]]
-- [[02_Modelo_ER|Modelo entidad-relación]]
-- [[03_Paquetes_y_dependencias|Paquetes y dependencias]]
-- [[04_Arquitectura_ETL|Arquitectura ETL]]
-- [[05_Decisiones_metodológicas|Decisiones metodológicas]]
-- [[06_Control_de_calidad|Control de calidad (QA)]]
-- [[07_Dataset_analítico|Dataset analítico]]  
-- [[08_Analisis_descriptivo|Análisis descriptivo]]
-- [[09_Modelos_regresion|Modelos de regresión]] 
+- [[Introducción|00_Introduccion]]
+- [[Diccionario de variables|01_Diccionario_Variables]]
+- [[Modelo entidad-relación|02_Modelo_ER]]
+- [[Paquetes y dependencias|03_Paquetes_y_dependencias]]
+- [[Arquitectura ETL|04_Arquitectura_ETL]]
+- [[Decisiones metodológicas|05_Decisiones_metodológicas]]
+- [[Control de calidad (QA)|06_Control_de_calidad]]
+- [[Dataset analítico|07_Dataset_analítico]]  
+- [[Análisis descriptivo|08_Análisis_descriptivo]]
+- [[Modelos de regresión|09_Modelos_regresion]] 
   
 ---
 
