@@ -1,16 +1,19 @@
 ## Objetivo  
-Este apartado describe la arquitectura del proceso ETL desarrollado para integrar las distintas fuentes de información utilizadas en el estudio. Se documentan las fases de extracción, transformación y carga, así como el flujo de datos seguido hasta obtener el modelo relacional final.  
+Este apartado describe la arquitectura del proceso ETL desarrollado para integrar las distintas fuentes de información utilizadas en el estudio. Se documentan las fases de extracción, transformación y carga, así como el flujo de ejecución para integrar las distintas fuentes de datos y construir las entidades que conforman el modelo entidad-relación.  
+  
+---  
   
 ## Arquitectura general  
-El proceso ETL sigue una arquitectura secuencial donde múltiples fuentes de información independientes se integran progresivamente hasta construir un único modelo de datos.  
+Algunas entidades dependen de objetos auxiliares generados por scripts ejecutados previamente, especialmente de la tabla embarazos_aux, utilizada para reconstruir la relación entre la madre, el embarazo y los recién nacidos.  
   
-<img width="700" height="225" alt="Arquitectura_basica drawio" src="https://github.com/user-attachments/assets/1f31a774-787a-428d-812b-3a27d996dad3" />
+<img width="950" height="931" alt="Diagrama_aequitectura_ETL drawio" src="https://github.com/user-attachments/assets/916dc40c-611f-41fd-b939-c413641bde91" />  
   
-Cada entidad del modelo se construye de forma independiente, reutilizando fuentes necesarias y aplicando posteriormente las relaciones definidas del modelo E/R.  
+Cada entidad se construye mediante un script específico. Algunas entidades dependen de objetos generados en etapas previas, especialmente de la tabla auxiliar embarazos_aux, utilizada para reconstruir la relación entre la madre, el embarazo y los recién nacidos.  
   
 La ejecución completa del proceso ETL se realiza mediante un script principal (`Main.R`), que ejecuta secuencialmente cada uno de los scripts responsables de construir las distintas entidades del modelo. Esta organización facilita la reproducibilidad del proceso y garantiza que las dependencias entre entidades se resuelvan en el orden correcto.  
   
 ## Fuentes de datos  
+Una misma fuente puede contribuir a varias entidades del modelo, ya que la información clínica, administrativa y demográfica se encuentra distribuida entre diferentes archivos.  
   
 | Archivo | Fuente | Utilización |
 | ------- | ------ | ----------- |
@@ -19,9 +22,11 @@ La ejecución completa del proceso ETL se realiza mediante un script principal (
 | madre_dgp.csv | DGP | MADRE |
 | madre_diag_omi.csv | OMI | DIAGNOSTICO, USO_SERVICIO |
 | madre_diag_cmbd.csv | CMBD | DIAGNOSTICO, USO_SERVICIO |
-| hijo_neosoft.csv | NEOSOFT | HIJO, EMBARAZO |
+| hijo_neosoft.csv | NEOSOFT | Reconstrucción de embarazos, HIJO |
 | hijo_demograficos.csv | BDU | HIJO, SITUACION_ADMIN_HIJO |
 | hijo_diag_omi.csv | OMI | DIAGNOSTICO |  
+  
+---  
   
 ## Fase 1: Extracción  
   
@@ -33,50 +38,53 @@ Todos los archivos se importan mediante `read_delim()` utilizando el delimitador
   
 Cada script importa exclusivamente los archivos necesarios para construir la entidad correspondiente.  
   
+---  
+  
 ## Fase 2: Transformación  
 Esta fase constituye el núcleo del proceso ETL. En ella se limpian, estandarizan e integran todas las fuentes de información.  
   
 ### Limpieza de datos  
 * Eliminación de registros duplicados (`distinct()`)  
-* Estandarización de nombres (`clean_names()`)  
+* Estandarización de nombres de variables 
+* Filtrado de registros mediante criterios de inclusión y exclusión definidos para la cohorte 
 * Eliminación de registros que estén fuera de la población de estudio  
 * Identificación y tratamiento de valores perdidos  
 * Detección de valores extremos mediante una inspección de distribuciones  
-* Sustitución de valores claramente erróneos por valores ausente  
-* Propagación de la FUR dentro de un mismo embarazo
+* Sustitución de valores claramente erróneos por valores ausentes  
+* Propagación de la FUR dentro de un mismo embarazo  
+* Aplicación de reglas de plausibilidad sobre variables continuas
   
 ### Conversión de tipos  
 Las variables se convierten al tipo de dato adecuado para facilitar su tratamiento. Las principales conversiones son:  
 * Conversión de fechas a objetos `Date`  
 * Conversión de variables numéricas almacenadas como texto  
-* Variables categóricas  
+* Conversión de variables categóricas a factores cuando corresponde  
+
   
 ### Estandarización
 * Nombres de variables en snake_case  
-* Fechas en formato ISO 8601 (YYYYMMDD)  
+* Fechas en formato ISO (`YYYYMMDD`)  
 * Renombrado de variables  
-* Unidades de medida consitentes  
-* Nomenclatura homogénea de identificadores (*id_*)  
+* Unidades de medida consistentes  
+* Nomenclatura homogénea de identificadores (*`id_*`*)  
   
 ### Variables derivadas  
 Durante el proceso ETL se generan variables que no existen explicitamente en las fuentes originales. Entre ellas destacan:  
-* Identificadores artificiales  
-* Reconstrucción cronológica de embarazos  
-* Asociación embarazo-parto
-* Peso inicial y final del embarazo  
-* Ganancia de peso durante el embarazo  
-* IMC inicial y final  
-* Número de visitas por embarazo  
-* Año administrativo asociado al embarazo  
-* Año de inicio del embarazo  
-* Fecha de nacimiento reconstruida  
+- Identificadores artificiales 
+- Fecha del parto asociada al embarazo
+- Peso inicial y final del embarazo
+- Ganancia de peso
+- IMC inicial y final
+- Número de visitas durante el embarazo
+- Año administrativo asociado al embarazo
+- Fecha de nacimiento reconstruida cuando es necesario  
   
 ### Reconstrucción de embarazos y asociación embarazo-parto-hijo  
 Las fuentes de información originales no contienen un identificador único que permita relacionar de forma directa cada embarazo con el parto correspondiente y con los recién nacidos asociados.
 
 Por este motivo, fue necesario desarrollar un procedimiento de reconstrucción cronológica capaz de identificar cada episodio gestacional y vincularlo posteriormente con el parto y los hijos registrados en las diferentes bases de datos.
 
-El resultado de este proceso es una tabla auxiliar denominada **`embarazos_aux`**, utilizada posteriormente durante la construcción de las entidades **EMBARAZO**, **HIJO**, **USO_SERVICIO** y **SITUACION_ADMIN_MADRE**.  
+El resultado de este proceso es una tabla auxiliar denominada **`embarazos_aux`**, utilizada posteriormente durante la construcción de las entidades **EMBARAZO**, **HIJO**, **USO_SERVICIO** y **SITUACION_ADMIN_MADRE**. Esta tabla no forma parte del modelo entidad-relación final y únicamente se emplea durante el proceso ETL.  
   
 El problema es que la información clínica se encuentra distribuida entre distintas fuentes:
 
@@ -94,56 +102,57 @@ La reconstrucción se realiza siguiendo las etapas que se describen a continuaci
 
 1. **Limpieza de las fuentes**
 
-En primer lugar se realiza la limpieza y estandarización de todas las fuentes implicadas:
+En primer lugar, se realiza la limpieza de todas las fuentes implicadas:
 
 - Conversión de nombres mediante `clean_names()`
 - Eliminación de registros duplicados
 - Conversión de fechas al tipo `Date`
 - Filtrado de madres pertenecientes a la población de estudio
 
-2. **Propagación de la FUR**
+2. **Estimación de la fecha de inicio del embarazo**  
+La edad gestacional registrada en la cartilla presenta múltiples formatos de escritura, por lo que inicialmente se normaliza y se convierte a un número de días.  
+  
+A continuación, para cada visita prenatal se estima una fecha de inicio del embarazo restando la edad gestacional registrada a la fecha de la visita. De esta forma, cada visita queda asociada a una estimación temporal del inicio del embarazo.  
+  
+3. **Agrupación de visitas prenatales**  
+Las visitas prenatales de una misma madre se ordenan cronológicamente según la fecha estimada de inicio del embarazo.  
+  
+Dos visitas consecutivas se consideran pertenecientes a embarazos distintos cuando la diferencia entre sus fechas estimadas de inicio supera los 28 días. Cada grupo obtenido representa un embarazo reconstruido.  
+  
+4. **Construcción de la tabla auxiliar de embarazos**  
+Una vez agrupadas las visitas, cada embarazo pasa a representarse mediante un único registro.   
+  
+Para cada embarazo se calcula:  
+- fecha estimada de inicio del embarazo
+- primera visita
+- última visita
+- número de visitas
+- FUR registrada cuando está disponible  
+  
+Posteriormente se asigna un orden cronológico a los embarazos de cada madre.
 
-En la cartilla de la madre la **Fecha de Última Regla (FUR)** suele registrarse únicamente durante la primera visita del embarazo.
+5. **Reconstrucción de los partos**  
+A partir de la información neonatal se genera una tabla auxiliar con un registro por fecha de parto.  
+  
+Cuando existen gestaciones múltiples (gemelos o trillizos), todos los recién nacidos, de la misma madre, nacidos en la misma fecha, se consideran pertenecientes a un único parto.
 
-Para evitar que un mismo embarazo quede dividido en varios episodios independientes, este valor se propaga al resto de visitas correspondientes a la misma madre mediante:
-- Orden cronológico de visitas
-- Propagación descendente (`fill()`)
+6. **Emparejamiento embarazo-parto**  
+El emparejamiento se realiza de forma independiente para cada madre. Cada embarazo reconstruido se compara con los partos registrados para esa misma madre y solo se consideran compatibles aquellos partos cuya duración gestacional estimada se encuentre entre 160 y 310 días desde el inicio del embarazo.  
+  
+Cuando existen varios candidatos compatibles, se selecciona aquel cuya duración gestacional se aproxima más a 280 días, considerada la duración estándar de un embarazo a término.   
+  
+Una vez que un parto ha sido asociado a un embarazo, deja de estar disponible para asignaciones posteriores. Esta restricción evita que un mismo parto pueda vincularse accidentalmente a varios embarazos reconstruidos y garantiza la consistencia temporal del proceso.  
+  
+7. **Asociación embarazo-hijo**  
+Una vez identificado el parto correspondiente, se reincorporan todos los recién nacidos nacidos en esa misma fecha. De este modo, un mismo embarazo puede quedar asociado a varios hijos, permitiendo representar correctamente gestaciones múltiples.
 
-3. **Identificación de la primera visita**
-
-Cuando la FUR no está disponible, se calcula la fecha correspondiente a la primera visita registrada para dicho embarazo. Esta fecha servirá posteriormente como referencia temporal.
-
-4. **Construcción de la fecha de referencia**
-
-Cada embarazo queda representado mediante una única fecha de referencia:
-
-- Si existe FUR, se utiliza ésta.
-- En caso contrario, se utiliza la fecha de la primera visita registrada.
-
-De esta forma, todos los embarazos disponen de una referencia cronológica única.
-
-5. **Identificación de los embarazos**
-
-Cada combinación formada por el identificador de la madre y la fecha de referencia se considera un embarazo diferente.  
-A cada embarazo se le asigna un identificador artificial (`id_embarazo`) que será utilizado posteriormente como clave primaria de la entidad **EMBARAZO**.
-
-6. **Reconstrucción cronológica de los partos**
-
-La información neonatal contiene un registro por recién nacido. Cuando existen gestaciones múltiples (gemelos o trillizos), varios registros corresponden realmente al mismo parto.
-
-Para evitar duplicidades:
-- Se obtiene una única fecha de parto por embarazo.
-- Se conserva un único registro para cada combinación madre-fecha de parto.
-
-7. **Asociación embarazo-parto**
-
-Cada embarazo reconstruido se relaciona con el parto cuya fecha presenta la menor distancia temporal respecto a la fecha de referencia calculada anteriormente. Esta estrategia permite asociar correctamente ambos eventos incluso cuando existen varios embarazos registrados para una misma madre.
-
-8. **Fecha de inicio del embarazo**
-
-Finalmente se calcula la fecha de inicio utilizada por el resto de entidades. Se aplica el siguiente criterio:  
-- Si existe FUR, ésta se considera la fecha de inicio.
-- Si la FUR no está disponible, la fecha de inicio se aproxima restando nueve meses a la fecha del parto.
+8. **Determinación de la FUR definitiva**  
+Finalmente se determina la fecha de inicio del embarazo siguiendo el siguiente orden de prioridad:  
+   1. Se utiliza la FUR registrada cuando resulta compatible con la fecha del parto. 
+   2. En ausencia de una FUR válida, se utiliza la fecha estimada a partir de la edad gestacional registrada. 
+   3. Si ninguna de las anteriores es compatible, la fecha de inicio se estima restando 280 días a la fecha del parto.  
+  
+Esta estrategia prioriza la información clínica disponible y garantiza una estimación coherente de la cronología del embarazo.
 
 #### Tabla auxiliar generada
 
@@ -153,27 +162,24 @@ Las principales variables generadas son:
 
 | Variable | Descripción |
 |----------|-------------|
-| `id_embarazo` | Identificador artificial del embarazo |
+| `id_hijo` | Identificador artificial del recién nacido asociado |
 | `id_madre` | Identificador de la madre |
-| `fecha_inicio` | Fecha estimada de inicio del embarazo |
-| `fecha_referencia` | Fecha utilizada para reconstruir el episodio gestacional |
+| `orden_embarazo` | Orden cronológico del embarazo dentro de cada madre |
+| `fecha_inicio_embarazo` | Fecha estimada de inicio del embarazo a partir de la edad gestacional |
+| `primera_visita_fecha` | Fecha de la primera visita prenatal |
+| `ultima_visita_fecha` | Fecha de la última visita prenatal |
+| `n_visitas_embarazo` | Número de visitas prenatales |
+| `fur` | Fecha de Última Regla definitiva utilizada en el resto del proceso ETL |
 | `fecha_parto` | Fecha del parto asociada al embarazo |
 | `tipo_parto` | Tipo de parto asociado |  
   
-### Controles de calidad  
-Antes de generar cada entidad, se realizaron distintas comprobaciones de calidad para verificar la consistencia de los datos. Entre ellas se incluyen:  
-* Comprobación de claves primarias duplicadas
-* Comprobación de claves foráneas
-* Verificación del número de registros antes y después de cada transformación
-* Comprobación de cardinalidades entre entidades
-* Inspección de valores extremos mediante histogramas y diagramas de caja  
-* Verificación de rangos clínicamente plausibles  
-  
-Estas validaciones permiten detectar errores de integración antes de la construcción del modelo final.  
+---  
   
 ## Fase 3: Carga  
+En la fase de carga, las tablas generadas durante la transformación se exportan como entidades independientes del modelo relacional. Cada entidad se almacena como un archivo CSV y constituye la entrada para las etapas posteriores de análisis descriptivo, modelos de regresión y análisis de sensibilidad.  
+  
 ### Construcción de entidades  
-Cada entidad se exporta como un archivo CSV independiente que constituye la entrada para las fases posteriores del análisis estadístico y modelos de regresión.  
+Cada entidad es generada mediante un script específico y posteriormente exportada como un archivo CSV independiente.  
   
 | Script | Entidad generada |
 | ------ | ---------------- |
@@ -186,4 +192,6 @@ Cada entidad se exporta como un archivo CSV independiente que constituye la entr
 | 07_build_uso_servicio.R | USO_SERVICIO |  
   
 ### Relaciones  
-Una vez construidas todas las entidades, las relaciones definidas en el modelo entidad-relacion se establecen mediante los identificadores primarios y claves foráneas correspondientes.  
+Una vez construidas todas las entidades, las relaciones definidas en el modelo entidad-relación se materializan mediante las claves primarias y foráneas generadas durante el proceso ETL.  
+  
+La consistencia de estas relaciones se verifica durante la fase de control de calidad, garantizando la integridad referencial entre las distintas entidades antes de la generación del dataset analítico.  
