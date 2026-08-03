@@ -17,7 +17,7 @@ La construcción del dataset analítico se desarrolla en cuatro etapas:
 3. Generación de variables derivadas
 4. Exportación del dataset analítico final  
   
-<img width="781" height="231" alt="Flujo_creación_dataset_analítico drawio" src="https://github.com/user-attachments/assets/445bf524-0691-44d3-a5e4-ff7df86bb24a" />  
+<img width="821" height="231" alt="Flujo_creación_dataset_analítico drawio" src="https://github.com/user-attachments/assets/fc098f5c-09eb-4077-8ebd-626735f07a72" />  
   
 ---
 
