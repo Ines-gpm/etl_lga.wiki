@@ -31,7 +31,7 @@ Este criterio garantiza que todas las entidades construidas pertenecen a la mism
   
 La siguiente figura resume el proceso de selección de la cohorte analizada:  
   
-<img width="381" height="731" alt="Flujograma_sujetos drawio" src="https://github.com/user-attachments/assets/0296909e-048d-424a-8dbe-11cd3d6d3f26" />  
+<img width="401" height="731" alt="Flujograma_sujetos drawio" src="https://github.com/user-attachments/assets/8c338a20-ca70-48fa-9dbb-98fa0f9ae003" />  
   
 ---  
   
