@@ -171,7 +171,26 @@ La clasificación utilizada es:
 - Intermedio
 - Adecuado
 - Adecuado Plus
-
+  
+#### Comparación entre el índice de Kessner y el índice APNUC  
+  
+| Característica | Índice de Kessner | Índice APNCU (Adequacy of Prenatal Care Utilization) |
+|----------------|-------------------|------------------------------------------------------|
+| **Objetivo** | Evaluar la adecuación del seguimiento prenatal considerando el momento de inicio y el número de visitas realizadas. | Evaluar la adecuación del seguimiento prenatal considerando el momento de inicio y el porcentaje de visitas realizadas respecto a las esperadas. |
+| **¿Qué evalúa?** | Si la gestante inició el seguimiento en un momento adecuado y recibió un número suficiente de visitas prenatales. | Si la gestante inició precozmente el seguimiento y realizó un porcentaje suficiente de las visitas recomendadas. |
+| **Variables utilizadas** | Semanas de la primera visita, número de visitas prenatales y edad gestacional al nacimiento. | Semanas de la primera visita, número de visitas prenatales y número de visitas esperadas. |
+| **Dependencia de la edad gestacional al parto** | Sí. En este estudio el número mínimo de visitas se ajusta proporcionalmente en los embarazos pretérmino según la edad gestacional al nacimiento. | Sí, de forma indirecta. El número de visitas esperadas depende de la duración del embarazo, por lo que el porcentaje de utilización queda ajustado a la edad gestacional. |
+| **Inicio del seguimiento considerado adecuado** | Primera visita durante el primer trimestre (≤13 semanas). | Primera visita precoz (≤16 semanas). |
+| **Evaluación del número de visitas** | Se compara el número de visitas realizadas con un número mínimo exigido (9 visitas en gestaciones ≥36 semanas o un mínimo ajustado proporcionalmente en gestaciones pretérmino). | Se calcula el porcentaje de visitas realizadas respecto a las visitas esperadas para esa gestación. |
+| **Criterio principal de clasificación** | Combina el trimestre de inicio del seguimiento y el cumplimiento del número mínimo de visitas. | Combina el momento de inicio del seguimiento y el porcentaje de utilización de las visitas esperadas. |
+| **Categorías utilizadas en este estudio** | Inadecuado, Intermedio y Adecuado. | Inadecuado, Intermedio y Adecuado. |
+| **Clasificación de seguimiento adecuado** | Primera visita en el primer trimestre y número de visitas igual o superior al mínimo exigido. | Inicio precoz y ≥80% de las visitas esperadas. |
+| **Clasificación intermedia** | Primera visita en el segundo trimestre o inicio precoz con un número de visitas inferior al mínimo pero ≥5 visitas. | Inicio precoz y realización del 50–79% de las visitas esperadas. |
+| **Clasificación inadecuada** | Inicio en el tercer trimestre o seguimiento claramente insuficiente. | Inicio tardío (>16 semanas) o realización de <50% de las visitas esperadas. |
+| **Forma de medir la utilización del seguimiento** | Número absoluto de visitas, ajustado en este estudio según la duración del embarazo. | Porcentaje de visitas realizadas respecto a las visitas esperadas. |
+| **Nivel de exigencia** | Moderado. Se basa en un número mínimo de visitas y el trimestre de inicio. | Más sensible a la intensidad del seguimiento, ya que valora el grado de cumplimiento de las visitas esperadas. |
+| **Aplicación en este estudio** | Variable de ajuste en el Modelo 3 de regresión logística. | Variable de ajuste en el Modelo 4 como medida alternativa de adecuación del seguimiento prenatal. | 
+  
 ### Complicaciones obstétricas
 
 A partir de la entidad DIAGNÓSTICO se generan variables binarias que indican la presencia de determinadas complicaciones durante el embarazo.
