@@ -86,7 +86,7 @@ Determinadas variables no existen explícitamente en las fuentes originales y se
 | n_visitas_embarazo | madre_cartilla | Número total de visitas obstétricas del embarazo |
 | n_visitas_atencion_primaria | madre_diag_omi | Número de episodios registrados en Atención Primaria durante el embarazo |
 | n_visitas_hospitalarias | madre_diag_cmbd | Número de episodios hospitalarios durante el embarazo |
-| macrosomia | Derivada | Variable binaria que indica si el recién nacido presentó macrosomía (peso al nacimiento ≥ 4500 g) |
+| macrosomia | Derivada | Variable binaria que indica si el recién nacido presentó macrosomía (peso al nacimiento ≥ 4000 g) |
 | madre_extranjera | Derivada | Variable binaria que clasifica el origen materno como española o extranjera a partir del país de nacimiento |
 | indice_kessner | Derivada | Índice de adecuación del seguimiento prenatal calculado según los criterios de Kessner |
 | indice_apncu | Derivada | Índice APNCU (Adequacy of Prenatal Care Utilization) que clasifica la adecuación del seguimiento prenatal |
@@ -135,7 +135,7 @@ Determinadas variables no existen explícitamente en las fuentes originales y se
 | Variable | Tipo | Descripción | Origen |
 |----------|------|-------------|--------|
 | id_hijo | Character | Identificador único del recién nacido | hijo_neosoft |
-| id_embarazo | Character | Embarazo al que pertenece | ETL |
+| id_embarazo | Integer | Embarazo al que pertenece | ETL |
 | fecha_nacimiento | Character| Fecha de nacimiento | hijo_demograficos |
 | peso_nacimiento | Numeric | Peso al nacimiento (g) | hijo_neosoft |
 | talla_nacimiento | Numeric | Talla al nacimiento (cm) | hijo_neosoft |
@@ -233,7 +233,7 @@ Este dataset integra información procedente de las distintas entidades y contie
 | edad_gestacional_nacimiento | Integer | Edad gestacional al nacimiento (semanas). | HIJO |
 | talla_nacimiento | Numeric | Talla del recién nacido al nacimiento (cm). | HIJO |
 | perimetro_craneal | Numeric | Perímetro craneal al nacimiento (cm). | HIJO |
-| macrosomia | Factor | Indica si el recién nacido presentó macrosomía (≥4500 g). | Derivada |
+| macrosomia | Factor | Indica si el recién nacido presentó macrosomía (≥4000 g). | Derivada |
 | n_visitas_embarazo | Integer | Número total de visitas de seguimiento prenatal. | USO_SERVICIO |
 | n_visitas_hospitalarias | Integer | Número de episodios hospitalarios durante el embarazo. | USO_SERVICIO |
 | n_visitas_atencion_primaria | Integer | Número de visitas a Atención Primaria durante el embarazo. | USO_SERVICIO |
