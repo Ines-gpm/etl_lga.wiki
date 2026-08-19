@@ -334,7 +334,7 @@ Este dataset constituye la base utilizada en todos los análisis descriptivos, i
 | madre_extranjera | Factor | Clasificación del origen materno (Spain/Foreign). | Derivada |
 | maternal_origin | Factor | Origen materno utilizado en el análisis (Spain/Foreign). | Derivada |
 | global_region | Factor | Clasificación del país de origen materno como Global North o Global South. | Derivada |
-| peso_embarazo | Numeric | Peso analítico asignado ($1 / \text{n\_hijos}$) para equilibrar el peso de los embarazos múltiples | Derivada |
+| peso_embarazo | Numeric | Peso analítico asignado (`1 / n_hijos`) para equilibrar el peso de los embarazos múltiples | Derivada |
 | visitas_esperadas | Numeric | Número de visitas prenatales esperadas según las recomendaciones del ACOG y la edad gestacional | Derivada |
 | porcentaje_visitas | Numeric | Porcentaje de visitas de seguimiento realizadas respecto al total de visitas esperadas | Derivada |
 | tipo_parto_agrupado | Character | Versión simplificada del tipo de parto (vaginal o similar frente a cesárea) | Derivada |
