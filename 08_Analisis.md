@@ -1,7 +1,7 @@
 # Introducción a los análisis
 El flujo general de los análisis que se han realizado es el que se muestra en la siguiente figura:  
-  
-<img width="701" height="812" alt="flujo_trabajo_analisis drawio" src="https://github.com/user-attachments/assets/d297e602-5e66-44c4-801d-294fbb3d3416" />   
+   
+<img width="701" height="791" alt="flujo_trabajo_analisis drawio" src="https://github.com/user-attachments/assets/5bec0915-7c98-4356-87b8-d6a75f9305d8" />    
   
 # Análisis descriptivo  
   
@@ -327,7 +327,7 @@ Valores de AUC próximos a 1 indican una excelente capacidad discriminativa.
 
 ### Estrategia de modelización
 
-Se construyen cuatro modelos de regresión logística de forma jerárquica, donde cada modelo incorpora un mayor grado de ajuste con respecto al anterior para evaluar la estabilidad de la asociación entre el origen materno y la macrosomía neonatal.
+Se construyen tres modelos de regresión logística de forma jerárquica, donde cada modelo incorpora un mayor grado de ajuste con respecto al anterior para evaluar la estabilidad de la asociación entre el origen materno y la macrosomía neonatal.
 
 Todos los modelos utilizan:
 
@@ -336,38 +336,21 @@ Todos los modelos utilizan:
 
 ### Modelo 1: Asociación cruda
 
-Incluye únicamente la variable de exposición y  su objetivo es estimar la asociación no ajustada entre el origen materno y la macrosomía neonatal.
+Incluye únicamente la variable de exposición y su objetivo es estimar la asociación no ajustada entre el origen materno y la macrosomía neonatal.
 
-### Modelo 2: Ajuste por factores maternos basales
+### Modelo 2: Ajuste por índice de Kessner
 
-Incorpora potenciales factores de confusión presentes antes o al inicio del embarazo:
+Incorpora la adecuación del seguimiento prenatal mediante el índice de Kessner (`lga_p90 ~ madre_extranjera + indice_kessner`).
 
-- edad materna
-- IMC inicial
-- talla
-- ganancia ponderal
-- consumo de tabaco
-- consumo de alcohol
-- embarazos previos
-- índice de privación
+### Modelo 3: Ajuste por índice APNCU
 
-Este modelo estima la asociación entre el origen materno y la macrosomía neonatal tras ajustar por potenciales factores de confusión maternos presentes antes o al inicio del embarazo.
-
-### Modelo 3: Ajuste adicional por índice de Kessner
-
-Al Modelo 2 se añade: índice de Kessner
-
-El objetivo es evaluar si la adecuación del seguimiento prenatal modifica la asociación observada.
-
-### Modelo 4: Ajuste adicional por índice APNCU
-
-Se replica la estrategia del Modelo 3 sustituyendo el índice de Kessner por el índice APNCU. Esto permite comprobar la robustez de los resultados utilizando dos medidas alternativas de adecuación del control prenatal.
+Incorpora una medida alternativa de adecuación del seguimiento prenatal mediante el índice APNCU (`lga_p90 ~ madre_extranjera + indice_apncu`).
 
 ---
 
 ## Tabla resumen de modelos
 
-Una vez ajustados los cuatro modelos, los resultados se integran en una única tabla comparativa.
+Una vez ajustados los tres modelos, los resultados se integran en una única tabla comparativa.
 
 La tabla muestra para cada modelo:
 
@@ -434,7 +417,7 @@ Estas herramientas permiten verificar que las covariables presentan una distribu
 
 ## Modelos tras Propensity Score Matching
 
-Una vez obtenida la cohorte emparejada, se repiten exactamente los mismos cuatro modelos de regresión logística utilizados en el análisis principal.
+Una vez obtenida la cohorte emparejada, se repiten exactamente los mismos tres modelos de regresión logística utilizados en el análisis principal.
 
 La única diferencia es que ahora los modelos se ajustan sobre la población emparejada obtenida mediante Propensity Score Matching.
 
@@ -442,10 +425,9 @@ Esto permite comprobar si las asociaciones observadas inicialmente permanecen cu
 
 La estructura de los modelos es idéntica:
 
-- Modelo 1: asociación cruda
-- Modelo 2: ajuste por factores maternos
-- Modelo 3: ajuste adicional por índice de Kessner
-- Modelo 4: ajuste adicional por índice APNCU
+- **Modelo 1 (PMS):** asociación cruda
+- **Modelo 2 (PSM):** Ajuste por índice de Kessner
+- **Modelo 3 (PSM):** Ajuste por índice APNCU
 
 Cada modelo vuelve a someterse al mismo procedimiento diagnóstico:
 
@@ -458,7 +440,7 @@ Cada modelo vuelve a someterse al mismo procedimiento diagnóstico:
 
 ## Tabla resumen tras Propensity Score Matching
 
-Los cuatro modelos ajustados sobre la cohorte emparejada se integran en una segunda tabla resumen.
+Los tres modelos ajustados sobre la cohorte emparejada se integran en una segunda tabla resumen.
 
 Esta tabla permite comparar los resultados del análisis principal con los obtenidos tras el emparejamiento y evaluar la robustez de las asociaciones observadas. También se exporta automáticamente en formato HTML.
 
@@ -489,7 +471,7 @@ El rendimiento de los modelos se evalúa mediante:
 
 El script genera automáticamente:
 
-- Tabla resumen de los cuatro modelos principales
-- Tabla resumen de los cuatro modelos tras Propensity Score Matching
+- Tabla resumen de los tres modelos principales
+- Tabla resumen de los tres modelos tras Propensity Score Matching
 
 Ambas tablas se exportan en formato HTML al directorio de resultados del proyecto.
