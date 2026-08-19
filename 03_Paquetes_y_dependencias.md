@@ -32,6 +32,7 @@ Estas librerías se emplean para la lectura de datos, limpieza, transformación 
 |----------|-------------------|
 | **tidyverse** | Manipulación de datos (`dplyr`), importación/exportación (`readr`), transformación (`tidyr`) y utilidades del flujo ETL |
 | **janitor** | Limpieza y estandarización de nombres de variables | 
+| **here** | Establecer de forma robusta las rutas relativas del proyecto |  
   
 **Funcionalidades principales:**
 
