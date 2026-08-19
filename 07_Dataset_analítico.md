@@ -15,7 +15,8 @@ La construcción del dataset analítico se desarrolla en cuatro etapas:
 1. Carga de las entidades transformadas
 2. Construcción del dataset base mediante la integración de las entidades del modelo E/R
 3. Generación de variables derivadas
-4. Exportación del dataset analítico final  
+4. Asignacion de cada hijo a su estado LG mediante la tabla de referencia (`LGA_tabla.R`)
+5. Exportación del dataset analítico final  
   
 <img width="821" height="231" alt="Flujo_creación_dataset_analítico drawio" src="https://github.com/user-attachments/assets/fc098f5c-09eb-4077-8ebd-626735f07a72" />  
   
@@ -79,7 +80,7 @@ Se añaden las variables neonatales:
 
 Además, se genera una variable binaria de macrosomía.
 
-Se considera macrosomía cuando el peso al nacimiento es igual o superior a 4500 gramos.
+Se considera macrosomía cuando el peso al nacimiento es igual o superior a 4000 gramos.
 
 ### Variables procedentes de USO_SERVICIO
 
@@ -170,7 +171,6 @@ La clasificación utilizada es:
 - Inadecuado
 - Intermedio
 - Adecuado
-- Adecuado Plus
   
 #### Comparación entre el índice de Kessner y el índice APNUC  
   
@@ -236,9 +236,27 @@ Los países se agrupan en:
 - Global South
 
 España, los países de la Unión Europea, Canadá y Estados Unidos se clasifican como Global North y el resto de nacionalidades se consideran Global South.
+  
+### Integración de la tabla de referencia de LGA y Macrosomía (`LGA_tabla.R`)
 
----
+Como paso previo a la definición final de las variables de crecimiento fetal en el dataset analítico, se procesa de forma automatizada un script específico (`LGA_tabla.R`). 
 
+* Mediante la función `expand.grid()`, se crea una malla completa que combina todas las semanas gestacionales de la 24 a la 42, los dos tipos de parto agrupados (`vaginal_o_similar` y `cesarea`) y las dos categorías de paridad (`Primípara` y `Multípara`).
+* Se asignan los valores de peso de corte correspondientes al percentil 90 tras promediar las tablas originales de referencia obstétrica.
+* La tabla resultante se integra mediante un `left_join` con el dataset principal utilizando tres coincidencias simultáneas: `edad_gestacional_nacimiento`, `tipo_parto_agrupado` y `paridad`. Esto permite evaluar de forma individualizada la condición de LGA (`lga_p90`) y categorizar los subniveles de macrosomía absoluta.  
+  
+---  
+  
+### Análisis de LGA y Macrosomía  
+A partir de los datos neonatales y obstétricos, se generan variables adicionales para evaluar el crecimiento fetal:
+
+* **Tipo de parto agrupado (`tipo_parto_agrupado`)**: Se unifican las categorías de parto espontáneo, inducido y no determinado bajo una misma denominación de tipo vaginal o similar, distinguiéndolas de la cesárea.
+* **Paridad (`paridad`)**: Se define la paridad según los antecedentes de nacimientos, clasificando a la gestante como primípara si no tiene hijos previos o multípara en caso contrario.
+* **Recién nacido grande para la edad gestacional (`lga_p90`)**: Se integra el dataset con una tabla de referencia (`LGA_tabla`) cruzando por edad gestacional al nacimiento, tipo de parto agrupado y paridad, considerando la condición de LGA (`lga_p90 = 1`) cuando el peso al nacimiento supera el percentil 90 de dicha referencia.
+* **Macrosomía absoluta (`macrosomia_absoluta`)**: Se establece un subanálisis complementario que categoriza el peso del recién nacido en tres niveles: mayor de 4500 g, rango entre 4000 y 4500 g, y normopeso / menor de 4000 g. 
+  
+---  
+  
 ## Conversión de variables categóricas
 
 Antes de exportar el dataset, las variables categóricas y binarias se convierten al tipo factor para facilitar su utilización en los análisis estadísticos.
@@ -257,7 +275,10 @@ Entre ellas se incluyen:
 - ganancia excesiva de peso
 - tipo de parto
 - TSI
-- ZBS
+- ZBS 
+- tipo_parto_agrupado
+- paridad
+- lga_p90
 
 ---
 
@@ -293,7 +314,7 @@ Este dataset constituye la base utilizada en todos los análisis descriptivos, i
 | edad_gestacional_nacimiento | Integer | Edad gestacional al nacimiento (semanas). | HIJO |
 | talla_nacimiento | Numeric | Talla del recién nacido al nacimiento (cm). | HIJO |
 | perimetro_craneal | Numeric | Perímetro craneal al nacimiento (cm). | HIJO |
-| macrosomia | Factor | Indica si el recién nacido presentó macrosomía (≥4500 g). | Derivada |
+| macrosomia | Factor | Indica si el recién nacido presentó macrosomía (≥4000 g). | Derivada |
 | n_visitas_embarazo | Integer | Número total de visitas de seguimiento prenatal. | USO_SERVICIO |
 | n_visitas_hospitalarias | Integer | Número de episodios hospitalarios durante el embarazo. | USO_SERVICIO |
 | n_visitas_atencion_primaria | Integer | Número de visitas a Atención Primaria durante el embarazo. | USO_SERVICIO |
@@ -313,3 +334,10 @@ Este dataset constituye la base utilizada en todos los análisis descriptivos, i
 | madre_extranjera | Factor | Clasificación del origen materno (Spain/Foreign). | Derivada |
 | maternal_origin | Factor | Origen materno utilizado en el análisis (Spain/Foreign). | Derivada |
 | global_region | Factor | Clasificación del país de origen materno como Global North o Global South. | Derivada |
+| peso_embarazo | Numeric | Peso analítico asignado ($1 / \text{n\_hijos}$) para equilibrar el peso de los embarazos múltiples | Derivada |
+| visitas_esperadas | Numeric | Número de visitas prenatales esperadas según las recomendaciones del ACOG y la edad gestacional | Derivada |
+| porcentaje_visitas | Numeric | Porcentaje de visitas de seguimiento realizadas respecto al total de visitas esperadas | Derivada |
+| tipo_parto_agrupado | Character | Versión simplificada del tipo de parto (vaginal o similar frente a cesárea) | Derivada |
+| paridad | Factor| Categorización de la paridad materna en primípara o multípara | Derivada |
+| lga_p90 | Factor| Indicador binario de recién nacido grande para su edad gestacional (> p90 de la referencia) | Derivada |
+| macrosomia_absoluta | Character | Subanálisis con la categorización detallada del peso al nacer (>4500g, 4000-4500g, <4000g) | Derivada |  
