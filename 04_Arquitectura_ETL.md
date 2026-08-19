@@ -19,7 +19,7 @@ Una misma fuente puede contribuir a varias entidades del modelo, ya que la infor
 | ------- | ------ | ----------- |
 | madre_cartilla.csv | Cartilla embarazo | EMBARAZO, MADRE |
 | madre_demograficos.csv | BDU | MADRE, SITUACION_ADMIN_MADRE | 
-| madre_dgp.csv | DGP | MADRE |
+| madre_dgp.csv | DGP | MADRE, EMBARAZO |
 | madre_diag_omi.csv | OMI | DIAGNOSTICO, USO_SERVICIO |
 | madre_diag_cmbd.csv | CMBD | DIAGNOSTICO, USO_SERVICIO |
 | hijo_neosoft.csv | NEOSOFT | Reconstrucción de embarazos, HIJO |
@@ -184,12 +184,13 @@ Cada entidad es generada mediante un script específico y posteriormente exporta
 | Script | Entidad generada |
 | ------ | ---------------- |
 | 01_build_madre.R | MADRE |
-| 02_build_embarazo.R | EMBARAZO |
-| 03_build_hijo.R | HIJO |
-| 04_build_situacion_admin_madre.R | SITUACION_ADMIN_MADRE |
-| 05_build_situacion_admin_hijo.R | SITUACION_ADMIN_HIJO |
-| 06_build_diagnostico.R | DIAGNOSTICO |
-| 07_build_uso_servicio.R | USO_SERVICIO |  
+| 02_reconstruccion_embarazos.R | Tabla auxiliar embarazos_aux (Proceso intermedio) |
+| 03_build_embarazo.R | EMBARAZO |
+| 04_build_hijo.R | HIJO |
+| 05_build_situacion_admin_madre.R | SITUACION_ADMIN_MADRE |
+| 06_build_situacion_admin_hijo.R | SITUACION_ADMIN_HIJO |
+| 07_build_diagnostico.R | DIAGNOSTICO |
+| 08_build_uso_servicio.R | USO_SERVICIO |  
   
 ### Relaciones  
 Una vez construidas todas las entidades, las relaciones definidas en el modelo entidad-relación se materializan mediante las claves primarias y foráneas generadas durante el proceso ETL.  
