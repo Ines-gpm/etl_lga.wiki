@@ -34,7 +34,7 @@ Las entidades MADRE e HIJO utilizan los identificadores proporcionados en las ba
 Todas las fechas se almacenan utilizando este formato ISO 8601 sin separadores: `AAAAMMDD`.  
 Durante el proceso de ETL las fechas se manipulan como objetos `Date` de R cuando resulta necesario realizar operaciones temporales. Sin embargo, antes de generar las tablas finales, todas las fechas se transforman al formato `AAAAMMDD` para mantener un estándar consistente en todo el proyecto.  
   
-Cuando únicamente se conoce el año y el mes, se asignará automáticamente el primer día del mes (`01`) con el único objetivo de mantener un formato de fecha homogéneo durante el proceso ETL.  
+Cuando únicamente se conoce el año y el mes, se asignará automáticamente el día 15 del mes con el único objetivo de mantener un formato de fecha homogéneo durante el proceso ETL.  
   
 Las variables temporales utilizarán el sufijo `_dt` o el prefijo `fecha_`. 
   
@@ -87,9 +87,11 @@ Determinadas variables no existen explícitamente en las fuentes originales y se
 | n_visitas_atencion_primaria | madre_diag_omi | Número de episodios registrados en Atención Primaria durante el embarazo |
 | n_visitas_hospitalarias | madre_diag_cmbd | Número de episodios hospitalarios durante el embarazo |
 | macrosomia | Derivada | Variable binaria que indica si el recién nacido presentó macrosomía (peso al nacimiento ≥ 4000 g) |
+| lga_p97| Derivada | Recién nacido Grande para la Edad Gestacional según el percentil 97 (variable principal de resultado en los modelos) |
 | madre_extranjera | Derivada | Variable binaria que clasifica el origen materno como española o extranjera a partir del país de nacimiento |
 | indice_kessner | Derivada | Índice de adecuación del seguimiento prenatal calculado según los criterios de Kessner |
 | indice_apncu | Derivada | Índice APNCU (Adequacy of Prenatal Care Utilization) que clasifica la adecuación del seguimiento prenatal |
+| global_region | Derivada | Clasificación del origen materno en Global North / Global South |
 | diabetes_gestacional | Diagnósticos | Variable binaria que indica la presencia de diabetes gestacional durante el embarazo |
 | hipertension_gestacional | Diagnósticos | Variable binaria que indica la presencia de hipertensión gestacional durante el embarazo |
 | preeclampsia | Diagnósticos | Variable binaria que indica la presencia de preeclampsia durante el embarazo |
@@ -166,7 +168,6 @@ La información administrativa únicamente está disponible entre 2018 y 2023. L
 |----------|------|-------------|--------|
 | id_admin_hijo | Integer | Identificador del registro administrativo | ETL |
 | id_hijo | Character | Identificador del recién nacido | hijo_demograficos |
-| año | Integer | Año del registro administrativo | Derivado |
 | tsi | Character | Tramo de copago farmacéutico | hijo_demograficos |
 | zbs | Character | Zona básica de salud | hijo_demograficos |
 | indice_privacion | Numeric | Índice de privación | hijo_demograficos |
@@ -209,47 +210,48 @@ Este dataset integra información procedente de las distintas entidades y contie
   
 | Variable | Tipo | Descripción | Origen |
 |----------|------|-------------|--------|
-| id_embarazo | Integer | Identificador único del embarazo. | ETL |
-| id_madre | Character | Identificador único de la madre. | MADRE |
-| id_hijo | Character | Identificador único del recién nacido. | HIJO |
-| fur | Date | Fecha de última regla. | EMBARAZO |
-| fecha_parto | Date | Fecha del parto. | EMBARAZO |
-| primera_visita_fecha | Date | Fecha de la primera visita prenatal registrada. | EMBARAZO |
-| edad | Integer | Edad materna al inicio del embarazo. | EMBARAZO |
-| peso_inicial | Numeric | Primer peso registrado durante el embarazo (kg). | EMBARAZO |
-| peso_final | Numeric | Último peso registrado durante el embarazo (kg). | EMBARAZO |
-| ganancia_peso | Numeric | Diferencia entre el peso final y el inicial durante el embarazo (kg). | Derivada |
-| imc_inicial | Numeric | IMC registrado al inicio del embarazo. | EMBARAZO |
-| imc_final | Numeric | Último IMC registrado durante el embarazo. | EMBARAZO |
-| consumo_tabaco | Factor | Consumo de tabaco durante el embarazo (No/Yes). | EMBARAZO |
-| consumo_alcohol | Factor | Consumo de alcohol durante el embarazo (No/Yes). | EMBARAZO |
-| embarazos_anteriores | Integer | Número de embarazos previos. | EMBARAZO |
-| abortos_anteriores | Integer | Número de abortos previos. | EMBARAZO |
-| nacimientos_anteriores | Integer | Número de partos previos. | EMBARAZO |
-| tipo_parto | Factor | Tipo de parto registrado. | HIJO |
-| nacionalidad | Character | Nacionalidad de la madre. | MADRE |
-| talla | Numeric | Talla materna (cm). | MADRE |
-| peso_nacimiento | Numeric | Peso del recién nacido al nacimiento (g). | HIJO |
-| edad_gestacional_nacimiento | Integer | Edad gestacional al nacimiento (semanas). | HIJO |
-| talla_nacimiento | Numeric | Talla del recién nacido al nacimiento (cm). | HIJO |
-| perimetro_craneal | Numeric | Perímetro craneal al nacimiento (cm). | HIJO |
-| macrosomia | Factor | Indica si el recién nacido presentó macrosomía (≥4000 g). | Derivada |
-| n_visitas_embarazo | Integer | Número total de visitas de seguimiento prenatal. | USO_SERVICIO |
-| n_visitas_hospitalarias | Integer | Número de episodios hospitalarios durante el embarazo. | USO_SERVICIO |
-| n_visitas_atencion_primaria | Integer | Número de visitas a Atención Primaria durante el embarazo. | USO_SERVICIO |
-| tsi | Factor | Tramo de copago farmacéutico de la madre. | SITUACION_ADMIN_MADRE |
-| zbs | Factor | Zona Básica de Salud de la madre. | SITUACION_ADMIN_MADRE |
-| indice_privacion | Numeric | Índice de privación socioeconómica asociado a la ZBS. | SITUACION_ADMIN_MADRE |
-| semanas_primera_visita | Numeric | Semanas de gestación transcurridas hasta la primera visita prenatal. | Derivada |
-| primera_visita_precoz | Factor | Indica si la primera visita prenatal ocurrió antes o en la semana 12 de gestación. | Derivada |
-| trimestre_primera_visita | Character | Trimestre de gestación en el que se realizó la primera visita prenatal. | Derivada |
-| indice_kessner | Factor ordenado | Clasificación de la adecuación del seguimiento prenatal según el índice de Kessner. | Derivada |
-| indice_apncu | Factor ordenado | Clasificación de la adecuación del seguimiento prenatal según el índice APNCU (Kotelchuck). | Derivada |
-| diabetes_gestacional | Factor | Presencia de diabetes gestacional durante el embarazo (No/Yes). | DIAGNOSTICO |
-| hipertension_gestacional | Factor | Presencia de hipertensión gestacional durante el embarazo (No/Yes). | DIAGNOSTICO |
-| preeclampsia | Factor | Presencia de preeclampsia durante el embarazo (No/Yes). | DIAGNOSTICO |
-| eclampsia | Factor | Presencia de eclampsia durante el embarazo (No/Yes). | DIAGNOSTICO |
-| ganancia_excesiva_peso | Factor | Indica si la ganancia de peso durante el embarazo fue superior a la recomendada según el IMC inicial. | Derivada |
-| madre_extranjera | Factor | Clasificación del origen materno (Spain/Foreign). | Derivada |
-| maternal_origin | Factor | Origen materno utilizado en el análisis (Spain/Foreign). | Derivada |
-| global_region | Factor | Clasificación del país de origen materno como Global North o Global South. | Derivada |
+| id_embarazo | Integer | Identificador único del embarazo | ETL |
+| id_madre | Character | Identificador único de la madre | MADRE |
+| id_hijo | Character | Identificador único del recién nacido | HIJO |
+| fur | Date | Fecha de última regla | EMBARAZO |
+| fecha_parto | Date | Fecha del parto | EMBARAZO |
+| primera_visita_fecha | Date | Fecha de la primera visita prenatal registrada | EMBARAZO |
+| edad | Integer | Edad materna al inicio del embarazo | EMBARAZO |
+| peso_inicial | Numeric | Primer peso registrado durante el embarazo (kg) | EMBARAZO |
+| peso_final | Numeric | Último peso registrado durante el embarazo (kg) | EMBARAZO |
+| ganancia_peso | Numeric | Diferencia entre el peso final y el inicial durante el embarazo (kg) | Derivada |
+| imc_inicial | Numeric | IMC registrado al inicio del embarazo | EMBARAZO |
+| imc_final | Numeric | Último IMC registrado durante el embarazo | EMBARAZO |
+| consumo_tabaco | Factor | Consumo de tabaco durante el embarazo (No/Yes) | EMBARAZO |
+| consumo_alcohol | Factor | Consumo de alcohol durante el embarazo (No/Yes) | EMBARAZO |
+| embarazos_anteriores | Integer | Número de embarazos previos | EMBARAZO |
+| abortos_anteriores | Integer | Número de abortos previos | EMBARAZO |
+| nacimientos_anteriores | Integer | Número de partos previos | EMBARAZO |
+| tipo_parto | Factor | Tipo de parto registrado | HIJO |
+| nacionalidad | Character | Nacionalidad de la madre | MADRE |
+| talla | Numeric | Talla materna (cm) | MADRE |
+| peso_nacimiento | Numeric | Peso del recién nacido al nacimiento (g) | HIJO |
+| edad_gestacional_nacimiento | Integer | Edad gestacional al nacimiento (semanas) | HIJO |
+| talla_nacimiento | Numeric | Talla del recién nacido al nacimiento (cm) | HIJO |
+| perimetro_craneal | Numeric | Perímetro craneal al nacimiento (cm) | HIJO |
+| macrosomia | Factor | Indica si el recién nacido presentó macrosomía (≥4000 g) | Derivada |
+| lga_p97 | Factor | Recién nacido LGA (percentil 97), variable dependiente principal de los modelos | Derivada |
+| n_visitas_embarazo | Integer | Número total de visitas de seguimiento prenatal | USO_SERVICIO |
+| n_visitas_hospitalarias | Integer | Número de episodios hospitalarios durante el embarazo | USO_SERVICIO |
+| n_visitas_atencion_primaria | Integer | Número de visitas a Atención Primaria durante el embarazo | USO_SERVICIO |
+| tsi | Factor | Tramo de copago farmacéutico de la madre | SITUACION_ADMIN_MADRE |
+| zbs | Factor | Zona Básica de Salud de la madre | SITUACION_ADMIN_MADRE |
+| indice_privacion | Numeric | Índice de privación socioeconómica asociado a la ZBS | SITUACION_ADMIN_MADRE |
+| semanas_primera_visita | Numeric | Semanas de gestación transcurridas hasta la primera visita prenatal | Derivada |
+| primera_visita_precoz | Factor | Indica si la primera visita prenatal ocurrió antes o en la semana 12 de gestación | Derivada |
+| trimestre_primera_visita | Character | Trimestre de gestación en el que se realizó la primera visita prenatal | Derivada |
+| indice_kessner | Factor ordenado | Clasificación de la adecuación del seguimiento prenatal según el índice de Kessner | Derivada |
+| indice_apncu | Factor ordenado | Clasificación de la adecuación del seguimiento prenatal según el índice APNCU (Kotelchuck) | Derivada |
+| diabetes_gestacional | Factor | Presencia de diabetes gestacional durante el embarazo (No/Yes) | DIAGNOSTICO |
+| hipertension_gestacional | Factor | Presencia de hipertensión gestacional durante el embarazo (No/Yes) | DIAGNOSTICO |
+| preeclampsia | Factor | Presencia de preeclampsia durante el embarazo (No/Yes) | DIAGNOSTICO |
+| eclampsia | Factor | Presencia de eclampsia durante el embarazo (No/Yes) | DIAGNOSTICO |
+| ganancia_excesiva_peso | Factor | Indica si la ganancia de peso durante el embarazo fue superior a la recomendada según el IMC inicial | Derivada |
+| madre_extranjera | Factor | Clasificación del origen materno (Spain/Foreign) | Derivada |
+| maternal_origin | Factor | Origen materno utilizado en el análisis (Spain/Foreign) | Derivada |
+| global_region | Factor | Clasificación del país de origen materno como Global North o Global South | Derivada |
