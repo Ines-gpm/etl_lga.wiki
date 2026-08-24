@@ -237,23 +237,23 @@ Los países se agrupan en:
 
 España, los países de la Unión Europea, Canadá y Estados Unidos se clasifican como Global North y el resto de nacionalidades se consideran Global South.
   
-### Integración de la tabla de referencia de LGA y Macrosomía (`LGA_tabla.R`)
-
-Como paso previo a la definición final de las variables de crecimiento fetal en el dataset analítico, se procesa de forma automatizada un script específico (`LGA_tabla.R`). 
-
-* Mediante la función `expand.grid()`, se crea una malla completa que combina todas las semanas gestacionales de la 24 a la 42, los dos tipos de parto agrupados (`vaginal_o_similar` y `cesarea`) y las dos categorías de paridad (`Primípara` y `Multípara`).
-* Se asignan los valores de peso de corte correspondientes al percentil 90 tras promediar las tablas originales de referencia obstétrica.
-* La tabla resultante se integra mediante un `left_join` con el dataset principal utilizando tres coincidencias simultáneas: `edad_gestacional_nacimiento`, `tipo_parto_agrupado` y `paridad`. Esto permite evaluar de forma individualizada la condición de LGA (`lga_p90`) y categorizar los subniveles de macrosomía absoluta.  
+### Integración de la tabla de referencia de LGA y Macrosomía (`LGA_tabla.R`)  
+  
+Como paso previo a la definición final de las variables de crecimiento fetal en el dataset analítico, se procesa de forma automatizada el script específico LGA_tabla.R:  
+  
+* Mediante la función `expand.grid()`, se crea una malla completa que combina todas las semanas gestacionales de la 24 a la 42, los dos tipos de parto agrupados (vaginal y cesarea) y las dos categorías de paridad (primipara y multipara). 
+* Se calculan y asignan los valores de peso de corte correspondientes al percentil 97 promedio (p97_promedio), derivados de promediar las tablas originales de referencia para ambos sexos. 
+* La tabla resultante se integra mediante un left_join con el dataset principal utilizando tres coincidencias simultáneas: `edad_gestacional_nacimiento`, `tipo_parto_agrupado` y `paridad`. Esto permite evaluar de forma individualizada la condición de LGA (lga_p97) y categorizar los subniveles de macrosomía absoluta.  
   
 ---  
   
 ### Análisis de LGA y Macrosomía  
-A partir de los datos neonatales y obstétricos, se generan variables adicionales para evaluar el crecimiento fetal:
-
-* **Tipo de parto agrupado (`tipo_parto_agrupado`)**: Se unifican las categorías de parto espontáneo, inducido y no determinado bajo una misma denominación de tipo vaginal o similar, distinguiéndolas de la cesárea.
-* **Paridad (`paridad`)**: Se define la paridad según los antecedentes de nacimientos, clasificando a la gestante como primípara si no tiene hijos previos o multípara en caso contrario.
-* **Recién nacido grande para la edad gestacional (`lga_p90`)**: Se integra el dataset con una tabla de referencia (`LGA_tabla`) cruzando por edad gestacional al nacimiento, tipo de parto agrupado y paridad, considerando la condición de LGA (`lga_p90 = 1`) cuando el peso al nacimiento supera el percentil 90 de dicha referencia.
-* **Macrosomía absoluta (`macrosomia_absoluta`)**: Se establece un subanálisis complementario que categoriza el peso del recién nacido en tres niveles: mayor de 4500 g, rango entre 4000 y 4500 g, y normopeso / menor de 4000 g. 
+A partir de los datos neonatales y obstétricos, se generan variables adicionales para evaluar el crecimiento fetal:  
+  
+* Tipo de parto agrupado (`tipo_parto_agrupado`): Se unifican las categorías de parto espontáneo, inducido y no determinado bajo una misma denominación de tipo vaginal o similar, distinguiéndolas de la cesárea. 
+* Paridad (`paridad`): Se define la paridad según los antecedentes de nacimientos, clasificando a la gestante como primípara o multípara. 
+* Recién nacido grande para la edad gestacional (`lga_p97`): Se integra el dataset con la tabla de referencia cruzando por edad gestacional al nacimiento, tipo de parto agrupado y paridad, considerando la condición de LGA (lga_p97 = 1) cuando el peso al nacimiento supera el percentil 97 unificado de dicha referencia. 
+* Macrosomía absoluta (`macrosomia_absoluta`): Se establece un subanálisis complementario que categoriza el peso del recién nacido en tres niveles: mayor de 4500 g, rango entre 4000 y 4500 g, y normopeso/menor de 4000 g. 
   
 ---  
   
@@ -314,6 +314,7 @@ Este dataset constituye la base utilizada en todos los análisis descriptivos, i
 | edad_gestacional_nacimiento | Integer | Edad gestacional al nacimiento (semanas). | HIJO |
 | talla_nacimiento | Numeric | Talla del recién nacido al nacimiento (cm). | HIJO |
 | perimetro_craneal | Numeric | Perímetro craneal al nacimiento (cm). | HIJO |
+| lga_p97| Factor | Indicador binario de recién nacido grande para su edad gestacional (> percentil 97 unificado de la referencia) | Derivada |
 | macrosomia | Factor | Indica si el recién nacido presentó macrosomía (≥4000 g). | Derivada |
 | n_visitas_embarazo | Integer | Número total de visitas de seguimiento prenatal. | USO_SERVICIO |
 | n_visitas_hospitalarias | Integer | Número de episodios hospitalarios durante el embarazo. | USO_SERVICIO |
