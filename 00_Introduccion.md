@@ -6,9 +6,9 @@ El resultado del proceso será una base de datos que sirva como soporte para la 
 ---  
   
 ## Objetivo científico  
-El estudio presenta dos objetivos principales; por un lado, evaluar si el mayor riesgo de macrosomía (recién nacidos con un peso superior a 4000g) observado en los hijos de mujeres extranjeras en comparación con los de mujeres españolas se asocia con un peor seguimiento prenatal (considerando semanas de gestación de la primera visita y el número de consultas de seguimiento).  
+El estudio presenta dos objetivos principales; por un lado, evaluar si el mayor riesgo de recién nacidos grandes para su edad gestacional (**LGA**, definido por el percentil 97) observado en los hijos de mujeres extranjeras en comparación con los de mujeres españolas se asocia con un peor seguimiento prenatal (considerando índices como Kessner y APNCU, semanas de gestación en la primera visita y el número de consultas).  
   
-Por otro lado, se analizará si la asociación entre un peor seguimiento durante el embarazo y el riesgo de macrosomía podría explicarse por factores médicos asociados como el incremento excesivo de peso durante el embarazo, diabetes e hipertensión gestacional.   
+Por otro lado, se analizará si la asociación entre un peor seguimiento durante el embarazo y el riesgo de LGA podría explicarse por factores médicos asociados como el incremento excesivo de peso durante el embarazo, diabetes e hipertensión gestacional.   
   
 ---  
   
