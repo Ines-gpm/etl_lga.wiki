@@ -227,12 +227,13 @@ Esta estrategia permitió recuperar información válida en aquellos casos en lo
   
 ### Definición y estandarización de criterios para Macrosomía y LGA (Large for Gestational Age)
 
-Para la identificación de los recién nacidos grandes para la edad gestacional (LGA) y el análisis complementario de macrosomía, se adoptó un enfoque metodológico estandarizado basado en tablas de referencia específicas por edad gestacional (de la semana 24 a la 42). Dado el diseño del estudio y las fuentes disponibles, se asumieron las siguientes decisiones de diseño metodológico:
+Para la identificación de los recién nacidos grandes para la edad gestacional (LGA) y el análisis complementario de macrosomía, se adoptó un enfoque metodológico estandarizado basado en tablas de referencia específicas por edad gestacional (de la semana 24 a la 42). Dado el diseño del estudio y las limitaciones de las fuentes disponibles, se asumieron las siguientes decisiones de diseño metodológico:
 
-* Se han promediado los valores del percentil 90 ($p_{90}$) procedentes de las tablas originales diferenciadas por sexo (Tablas I a VIII) para unificar la referencia en una métrica única aplicable a toda la cohorte sin distinción de género.
+* Ante la carencia de información sobre el sexo del recién nacido en los registros originales, se ha optado por emplear de forma unificada el percentil 97 de las tablas de referencia correspondientes a las niñas para toda la cohorte.
+* Aunque este enfoque puede sobreestimar ligeramente la prevalencia de LGA en los recién nacidos varones, el uso de un umbral tan restrictivo (el percentil 97 femenino) asegura que los casos catalogados como LGA sean verdaderamente representativos de un crecimiento fetal excesivo.
 * Las distintas modalidades de nacimiento se han reclasificado en dos grandes categorías analíticas (`tipo_parto_agrupado`): parto vaginal o similar (agrupando parto espontáneo, inducido y no determinado) frente a cesárea.
-* Se distingue de forma estricta entre gestantes primíparas y multíparas, ya que el patrón de crecimiento y los umbrales de peso al nacimiento varían según los antecedentes obstétricos.
-* Se define como recién nacido LGA aquel cuyo peso al nacimiento supera el percentil 90 unificado de la tabla de referencia cruzando las tres dimensiones clave: edad gestacional al nacimiento, tipo de parto agrupado y paridad.  
+* Se distingue de forma estricta entre gestantes primíparas y multíparas.
+* Se define como recién nacido LGA aquel cuyo peso al nacimiento supera el percentil 97 de la tabla de referencia cruzando las tres dimensiones clave: edad gestacional al nacimiento, tipo_parto_agrupado y paridad. 
    
 **Fuente de referencia:** Terán, J. M., Varea, C., Bernis, C., Bogin, B., & González-González, A. (2017). Nuevas curvas de peso al nacer por paridad y tipo de parto para la población española / New birthweight charts according to parity and type of delivery for the Spanish population. Gaceta Sanitaria, 31(2), e5-e10. [LGA](https://www.gacetasanitaria.org/es-new-birthweight-charts-according-parity-articulo-S0213911116302527#fig0010)  
   
